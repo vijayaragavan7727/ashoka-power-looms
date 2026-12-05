@@ -1,46 +1,39 @@
 /* ==========================================================================
-   ASHOKA POWER LOOMS — PAGE 05: CONTACT US
-   Pixel-faithful reconstruction from ashoka-contact-page-reference.png
+   ASHOKA POWER LOOMS — PAGE 05: CONTACT US (SINGLE-SCREEN VIEWPORT LAYOUT)
+   Preserves building hero, navy/gold/cream identity, WhatsApp, Call, GPay & Address
+   (No temple illustration)
    ========================================================================== */
 
-/* OUTER PAGE FRAME — Matches Pages 1, 2, 3, 4 */
 .contact-viewport {
   width: 100%;
-  min-height: 100vh;
-  padding: 9px 10px 12px 10px;
+  height: 100%;
+  min-height: 0;
   display: flex;
-  align-items: stretch;
-  justify-content: center;
-  background: radial-gradient(
-      ellipse 95% 65% at 50% 45%,
-      rgba(34, 72, 114, 0.45) 0%,
-      rgba(6, 15, 29, 0.92) 82%
-    ),
-    linear-gradient(180deg, #060f1d 0%, #173454 48%, #102132 100%);
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .contact-frame {
   position: relative;
   width: 100%;
-  border-radius: 23px;
-  border: 1.5px solid var(--border-silver);
+  height: 100%;
+  min-height: 0;
   background-color: #fdf9f1;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 14px 40px rgba(0, 0, 0, 0.58);
 }
 
 /* SECTION 3 — BUILDING HERO */
 .contact-hero {
   position: relative;
   width: 100%;
-  min-height: 256px;
+  flex: 0 0 auto;
+  height: clamp(128px, 21.5dvh, 210px);
   background-color: #030e24;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   overflow: hidden;
 }
 
@@ -74,8 +67,8 @@
     ),
     linear-gradient(
       90deg,
-      rgba(2, 11, 29, 0.72) 0%,
-      rgba(3, 15, 36, 0.44) 36%,
+      rgba(2, 11, 29, 0.74) 0%,
+      rgba(3, 15, 36, 0.46) 36%,
       rgba(3, 15, 36, 0) 64%
     );
 }
@@ -84,16 +77,15 @@
   position: relative;
   z-index: 10;
   margin-top: auto;
-  padding: 36px 22px 66px 22px;
+  padding: 0 clamp(16px, 4.5vw, 24px) clamp(26px, 4.8dvh, 46px);
   text-align: left;
-  animation: contactFadeIn 0.48s ease forwards;
 }
 
 .contact-hero__heading {
   font-family: var(--font-serif-display);
-  font-size: 31px;
+  font-size: clamp(23px, min(7vw, 3.8dvh), 35px);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.005em;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.72));
 }
@@ -116,16 +108,16 @@
 }
 
 .contact-breadcrumb {
-  margin-top: 9px;
+  margin-top: clamp(4px, 0.8dvh, 9px);
 }
 
 .contact-breadcrumb__list {
   list-style: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: clamp(11px, 1.55dvh, 13.5px);
   font-weight: 400;
   color: rgba(246, 249, 253, 0.94);
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
@@ -141,7 +133,7 @@
 }
 
 .contact-breadcrumb__sep {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1;
   color: rgba(255, 255, 255, 0.82);
 }
@@ -156,7 +148,7 @@
   left: -1px;
   right: -1px;
   bottom: -1px;
-  height: 44px;
+  height: clamp(22px, 4dvh, 40px);
   z-index: 12;
   pointer-events: none;
 }
@@ -171,21 +163,31 @@
 .contact-panel {
   position: relative;
   z-index: 10;
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(180deg, #fdf9f1 0%, #fbf5eb 100%);
-  padding: 2px 16px 14px 16px;
+  padding: clamp(2px, 0.8dvh, 10px) clamp(14px, 4vw, 22px) clamp(8px, 1.5dvh, 16px);
 }
 
 .contact-panel__container {
   width: 100%;
+  height: 100%;
+  min-height: 0;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 1.25dvh, 14px);
 }
 
 .contact-panel__accent {
-  width: 56px;
+  width: 52px;
   height: 2px;
-  margin-left: 6px;
-  margin-bottom: 10px;
+  margin-left: 2px;
+  flex-shrink: 0;
   border-radius: 99px;
   background: linear-gradient(
     90deg,
@@ -196,141 +198,125 @@
 }
 
 .contact-intro {
-  padding: 0 6px;
+  padding: 0 2px;
+  flex-shrink: 0;
 }
 
 .contact-intro__heading {
   font-family: var(--font-serif-display);
-  font-size: 25px;
+  font-size: clamp(19px, 2.8dvh, 27px);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.14;
   color: #0b1c36;
   letter-spacing: -0.01em;
 }
 
 .contact-intro__desc {
-  margin-top: 8px;
+  margin-top: clamp(3px, 0.6dvh, 8px);
   font-family: var(--font-sans);
-  font-size: 13.4px;
-  line-height: 1.48;
+  font-size: clamp(11.5px, 1.6dvh, 14px);
+  line-height: 1.38;
   color: #162945;
 }
 
 /* SECTION 6 — CONTACT INFORMATION CARDS */
 .contact-cards {
-  margin-top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 0 4px;
+  gap: clamp(6px, 1.1dvh, 11px);
+  flex-shrink: 0;
 }
 
 .contact-info-card {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 11px 16px;
-  border-radius: 14px;
+  gap: clamp(12px, 3.2vw, 16px);
+  padding: clamp(8px, 1.3dvh, 13px) clamp(12px, 3.5vw, 16px);
+  border-radius: 13px;
   background: #f4ece0;
-  border: 1px solid rgba(212, 188, 152, 0.36);
+  border: 1px solid rgba(212, 188, 152, 0.4);
   box-shadow: 0 2px 8px rgba(102, 76, 36, 0.05);
-  opacity: 0;
-  transform: translateY(10px);
-  animation: contactCardRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: var(--card-delay, 0ms);
-  transition:
-    transform 0.22s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .contact-info-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(208, 160, 56, 0.6);
-  box-shadow: 0 6px 16px rgba(102, 76, 36, 0.11);
+  border-color: rgba(208, 160, 56, 0.65);
+  box-shadow: 0 6px 14px rgba(102, 76, 36, 0.11);
 }
 
 .contact-info-card__badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: clamp(32px, 4.6dvh, 42px);
+  height: clamp(32px, 4.6dvh, 42px);
+  border-radius: 10px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  transition: transform 0.22s ease;
-}
-
-.contact-info-card:hover .contact-info-card__badge {
-  transform: scale(1.06);
 }
 
 .contact-info-card__badge--whatsapp {
   background: linear-gradient(180deg, #1db052 0%, #108e3e 100%);
-  box-shadow: 0 3px 9px rgba(18, 146, 64, 0.28);
+  box-shadow: 0 3px 8px rgba(18, 146, 64, 0.28);
 }
 
 .contact-info-card__badge--gpay {
   background: linear-gradient(180deg, #123b84 0%, #09255c 100%);
-  box-shadow: 0 3px 9px rgba(11, 43, 102, 0.28);
+  box-shadow: 0 3px 8px rgba(11, 43, 102, 0.28);
 }
 
 .contact-info-card__icon {
-  width: 22px;
-  height: 22px;
+  width: clamp(18px, 2.5dvh, 22px);
+  height: clamp(18px, 2.5dvh, 22px);
   display: block;
 }
 
 .contact-info-card__meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
   min-width: 0;
 }
 
 .contact-info-card__label {
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: clamp(11.5px, 1.6dvh, 13.5px);
   font-weight: 600;
   color: #102340;
-  line-height: 1.25;
+  line-height: 1.22;
 }
 
 .contact-info-card__number {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: clamp(14px, 2dvh, 16px);
   font-weight: 700;
   letter-spacing: 0.015em;
   color: #081832;
-  line-height: 1.25;
+  line-height: 1.22;
 }
 
 /* SECTION 7 — TWO SIDE-BY-SIDE ACTION BUTTONS */
 .contact-actions {
-  margin-top: 14px;
-  padding: 0 4px;
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: clamp(8px, 2.6vw, 14px);
 }
 
 .contact-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 10px 14px;
+  gap: 8px;
+  min-height: clamp(38px, 5.4dvh, 48px);
+  padding: 8px 12px;
   border-radius: 12px;
   font-family: var(--font-sans);
-  font-size: 14.5px;
+  font-size: clamp(13px, 1.85dvh, 15.5px);
   font-weight: 600;
   color: #ffffff;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.22s ease,
-    filter 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .contact-btn:hover {
@@ -338,79 +324,64 @@
   filter: brightness(1.06);
 }
 
-.contact-btn:active {
-  transform: translateY(0);
-}
-
 .contact-btn__icon {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
-  transition: transform 0.22s ease;
-}
-
-.contact-btn:hover .contact-btn__icon {
-  transform: scale(1.08);
 }
 
 .contact-btn--whatsapp {
   background: linear-gradient(180deg, #169847 0%, #0d7a36 100%);
-  box-shadow: 0 4px 12px rgba(16, 128, 57, 0.34);
-}
-
-.contact-btn--whatsapp:hover {
-  box-shadow: 0 7px 18px rgba(16, 128, 57, 0.44);
+  box-shadow: 0 4px 12px rgba(16, 128, 57, 0.32);
 }
 
 .contact-btn--call {
   background: linear-gradient(180deg, #0d3274 0%, #092357 100%);
-  box-shadow: 0 4px 12px rgba(9, 36, 89, 0.34);
+  box-shadow: 0 4px 12px rgba(9, 36, 89, 0.32);
 }
 
-.contact-btn--call:hover {
-  box-shadow: 0 7px 18px rgba(9, 36, 89, 0.45);
-}
-
-/* SECTION 8 & 9 — ADDRESS CARD + TAMIL NADU TEMPLE ILLUSTRATION */
+/* SECTION 8 & 9 — CLEAN CREAM & GOLD ADDRESS CARD (NO TEMPLE ILLUSTRATION) */
 .contact-address-section {
-  margin-top: 16px;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .contact-address-card {
   position: relative;
   width: 100%;
-  min-height: 184px;
-  border-radius: 16px;
-  overflow: hidden;
-  background: linear-gradient(180deg, #fbf0e0 0%, #f5e2c6 100%);
-  border: 1px solid rgba(214, 182, 130, 0.32);
-  box-shadow: 0 4px 16px rgba(114, 82, 34, 0.08);
-}
-
-.contact-address-card__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: right bottom;
-  pointer-events: none;
-  user-select: none;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(
+      ellipse 70% 80% at 96% 90%,
+      rgba(222, 174, 72, 0.18) 0%,
+      rgba(222, 174, 72, 0) 70%
+    ),
+    linear-gradient(180deg, #fbf1e2 0%, #f4e4cb 100%);
+  border: 1px solid rgba(208, 166, 94, 0.42);
+  box-shadow:
+    0 4px 14px rgba(114, 82, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .contact-address-card__content {
   position: relative;
   z-index: 3;
+  width: 100%;
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 16px 16px 18px 18px;
-  max-width: 78%;
+  gap: clamp(10px, 3vw, 16px);
+  padding: clamp(10px, 1.7dvh, 18px) clamp(14px, 3.8vw, 20px);
 }
 
 .contact-address-card__pin {
-  width: 24px;
-  height: 30px;
+  width: clamp(20px, 3dvh, 26px);
+  height: clamp(25px, 3.7dvh, 32px);
   flex-shrink: 0;
   margin-top: 2px;
   color: #9e742b;
@@ -426,40 +397,41 @@
 .contact-address-card__text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .contact-address-card__heading {
   font-family: var(--font-sans);
-  font-size: 14.5px;
+  font-size: clamp(13px, 1.85dvh, 16px);
   font-weight: 700;
   color: #0b1c36;
-  line-height: 1.25;
+  line-height: 1.22;
 }
 
 .contact-address-card__lines {
-  margin-top: 8px;
+  margin-top: clamp(4px, 0.7dvh, 8px);
   font-style: normal;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: clamp(11.5px, 1.6dvh, 13.8px);
   font-weight: 500;
-  line-height: 1.46;
+  line-height: 1.38;
   color: #102340;
   display: flex;
   flex-direction: column;
 }
 
 .contact-maps-link {
-  margin-top: 10px;
+  margin-top: clamp(6px, 1dvh, 12px);
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 11px;
+  padding: clamp(4px, 0.7dvh, 7px) 13px;
   border-radius: 999px;
-  background: rgba(11, 35, 80, 0.9);
+  background: rgba(11, 35, 80, 0.92);
   color: #ffe38a;
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: clamp(11px, 1.5dvh, 12.5px);
   font-weight: 600;
   letter-spacing: 0.01em;
   box-shadow: 0 3px 10px rgba(9, 28, 66, 0.22);
@@ -477,328 +449,45 @@
   display: block;
 }
 
-/* KEYFRAMES */
-@keyframes contactFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+/* ==========================================================================
+   TABLET (768px - 1023px)
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .contact-hero {
+    height: clamp(185px, 25dvh, 260px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-@keyframes contactCardRise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+  .contact-hero__content {
+    padding: 0 34px clamp(38px, 5.5dvh, 60px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .contact-hero__heading {
+    font-size: clamp(36px, 4.6vw, 48px);
+  }
+
+  .contact-curve {
+    height: clamp(40px, 5.2dvh, 58px);
+  }
+
+  .contact-panel {
+    padding: 10px 34px 20px;
+  }
+
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 }
 
 /* ==========================================================================
-   RESPONSIVE CALIBRATION — TABLET, MOBILE FULL HD, DESKTOP 1920x1080
+   DESKTOP & FULL HD WIDESCREEN (1024px+ landscape, incl. 1280x720 & 1920x1080)
    ========================================================================== */
-
-/* Tablet (640px - 1023px, incl. 768 x 1024) */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .contact-viewport {
-    padding: 16px 18px 20px 18px;
-  }
-
-  .contact-frame {
-    border-radius: 30px;
-    border-width: 1.8px;
-  }
-
+@media (min-width: 1024px) {
   .contact-hero {
-    min-height: 365px;
+    height: clamp(180px, 27dvh, 285px);
   }
 
-  .contact-hero__content {
-    padding: 64px 36px 86px 36px;
-  }
-
-  .contact-hero__heading {
-    font-size: 50px;
-  }
-
-  .contact-breadcrumb__list {
-    font-size: 16.5px;
-  }
-
-  .contact-curve {
-    height: 68px;
-  }
-
-  .contact-panel {
-    padding: 8px 36px 34px;
-  }
-
-  .contact-panel__accent {
-    width: 92px;
-    height: 2.5px;
-    margin-bottom: 14px;
-  }
-
-  .contact-intro__heading {
-    font-size: 38px;
-  }
-
-  .contact-intro__desc {
-    margin-top: 10px;
-    font-size: 17px;
-  }
-
-  .contact-cards {
-    margin-top: 22px;
-    gap: 14px;
-  }
-
-  .contact-info-card {
-    padding: 16px 22px;
-    border-radius: 16px;
-    gap: 20px;
-  }
-
-  .contact-info-card__badge {
-    width: 48px;
-    height: 48px;
-    border-radius: 13px;
-  }
-
-  .contact-info-card__icon {
-    width: 26px;
-    height: 26px;
-  }
-
-  .contact-info-card__label {
-    font-size: 16px;
-  }
-
-  .contact-info-card__number {
-    font-size: 19px;
-  }
-
-  .contact-actions {
-    margin-top: 20px;
-    gap: 18px;
-  }
-
-  .contact-btn {
-    min-height: 56px;
-    font-size: 18px;
-    border-radius: 14px;
-  }
-
-  .contact-btn__icon {
-    width: 23px;
-    height: 23px;
-  }
-
-  .contact-address-section {
-    margin-top: 24px;
-  }
-
-  .contact-address-card {
-    min-height: 270px;
-    border-radius: 20px;
-  }
-
-  .contact-address-card__content {
-    padding: 28px 28px 28px 30px;
-    gap: 18px;
-    max-width: 68%;
-  }
-
-  .contact-address-card__pin {
-    width: 30px;
-    height: 38px;
-  }
-
-  .contact-address-card__heading {
-    font-size: 20px;
-  }
-
-  .contact-address-card__lines {
-    margin-top: 10px;
-    font-size: 16.5px;
-    line-height: 1.54;
-  }
-
-  .contact-maps-link {
-    margin-top: 14px;
-    padding: 8px 16px;
-    font-size: 14px;
-  }
-}
-
-/* Mobile Full HD Portrait (1080 x 1920) */
-@media (min-width: 1000px) and (orientation: portrait) {
-  .contact-viewport {
-    padding: 24px 26px 30px 26px;
-  }
-
-  .contact-frame {
-    border-radius: 52px;
-    border-width: 2.5px;
-  }
-
-  .contact-hero {
-    min-height: 600px;
-  }
-
-  .contact-hero__content {
-    padding: 84px 56px 132px 56px;
-  }
-
-  .contact-hero__heading {
-    font-size: 82px;
-  }
-
-  .contact-breadcrumb {
-    margin-top: 18px;
-  }
-
-  .contact-breadcrumb__list {
-    font-size: 30px;
-    gap: 14px;
-  }
-
-  .contact-curve {
-    height: 104px;
-  }
-
-  .contact-panel {
-    padding: 14px 48px 46px;
-  }
-
-  .contact-panel__accent {
-    width: 148px;
-    height: 4px;
-    margin-bottom: 24px;
-  }
-
-  .contact-intro__heading {
-    font-size: 62px;
-  }
-
-  .contact-intro__desc {
-    margin-top: 16px;
-    font-size: 32px;
-  }
-
-  .contact-cards {
-    margin-top: 32px;
-    gap: 24px;
-  }
-
-  .contact-info-card {
-    padding: 26px 36px;
-    border-radius: 30px;
-    gap: 32px;
-  }
-
-  .contact-info-card__badge {
-    width: 84px;
-    height: 84px;
-    border-radius: 22px;
-  }
-
-  .contact-info-card__icon {
-    width: 48px;
-    height: 48px;
-  }
-
-  .contact-info-card__label {
-    font-size: 30px;
-  }
-
-  .contact-info-card__number {
-    font-size: 36px;
-  }
-
-  .contact-actions {
-    margin-top: 30px;
-    gap: 28px;
-  }
-
-  .contact-btn {
-    min-height: 104px;
-    font-size: 34px;
-    border-radius: 26px;
-    gap: 18px;
-  }
-
-  .contact-btn__icon {
-    width: 42px;
-    height: 42px;
-  }
-
-  .contact-address-section {
-    margin-top: 34px;
-  }
-
-  .contact-address-card {
-    min-height: 420px;
-    border-radius: 34px;
-  }
-
-  .contact-address-card__content {
-    padding: 40px 44px;
-    gap: 28px;
-    max-width: 72%;
-  }
-
-  .contact-address-card__pin {
-    width: 54px;
-    height: 68px;
-  }
-
-  .contact-address-card__heading {
-    font-size: 36px;
-  }
-
-  .contact-address-card__lines {
-    margin-top: 16px;
-    font-size: 30px;
-    line-height: 1.5;
-  }
-
-  .contact-maps-link {
-    margin-top: 22px;
-    padding: 14px 28px;
-    font-size: 26px;
-    gap: 10px;
-  }
-
-  .contact-maps-link__icon {
-    width: 26px;
-    height: 26px;
-  }
-}
-
-/* Desktop & Full HD Widescreen (1024px+ landscape, incl. 1920 x 1080) */
-@media (min-width: 1024px) and (orientation: landscape) {
-  .contact-viewport {
-    padding: 18px 24px 20px 24px;
-  }
-
-  .contact-frame {
-    max-width: 1872px;
-    border-radius: 28px;
-    border-width: 1.5px;
-  }
-
-  .contact-hero {
-    min-height: 420px;
-  }
-
-  /* Preserve building proportions crisply on the right without over-stretching */
   .contact-hero__media {
     background: linear-gradient(
       90deg,
@@ -853,157 +542,109 @@
     width: 100%;
     max-width: 1240px;
     margin: auto auto 0 auto;
-    padding: 76px 48px 92px 48px;
+    padding: 0 44px clamp(40px, 6dvh, 66px);
   }
 
   .contact-hero__heading {
-    font-size: clamp(50px, 4.4vw, 64px);
-  }
-
-  .contact-breadcrumb {
-    margin-top: 14px;
+    font-size: clamp(38px, 4.4dvh, 58px);
   }
 
   .contact-breadcrumb__list {
-    font-size: 16px;
-    gap: 10px;
+    font-size: clamp(13px, 1.55dvh, 16px);
   }
 
   .contact-curve {
-    height: 70px;
+    height: clamp(42px, 5.8dvh, 64px);
   }
 
   .contact-panel {
-    padding: 10px 48px 46px;
+    padding: clamp(10px, 1.8dvh, 22px) 44px clamp(16px, 2.6dvh, 30px);
   }
 
   .contact-panel__container {
-    max-width: 1144px;
+    max-width: 1160px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      'accent address'
+      'intro address'
+      'cards address'
+      'actions address';
+    column-gap: clamp(24px, 3vw, 44px);
+    row-gap: clamp(10px, 1.8dvh, 20px);
+    align-content: center;
   }
 
   .contact-panel__accent {
-    width: 96px;
+    grid-area: accent;
+    width: 90px;
     height: 2.5px;
     margin-left: 0;
-    margin-bottom: 16px;
   }
 
   .contact-intro {
+    grid-area: intro;
     padding: 0;
   }
 
   .contact-intro__heading {
-    font-size: clamp(36px, 3vw, 44px);
+    font-size: clamp(28px, 3.4dvh, 42px);
   }
 
   .contact-intro__desc {
-    margin-top: 10px;
-    font-size: 17.5px;
+    font-size: clamp(14px, 1.75dvh, 17.5px);
   }
 
   .contact-cards {
-    margin-top: 26px;
-    padding: 0;
+    grid-area: cards;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 14px;
   }
 
   .contact-info-card {
-    padding: 18px 24px;
-    border-radius: 16px;
-    gap: 20px;
-  }
-
-  .contact-info-card__badge {
-    width: 50px;
-    height: 50px;
-    border-radius: 13px;
-  }
-
-  .contact-info-card__icon {
-    width: 26px;
-    height: 26px;
-  }
-
-  .contact-info-card__label {
-    font-size: 15.5px;
+    padding: clamp(12px, 1.8dvh, 18px) 18px;
+    border-radius: 15px;
   }
 
   .contact-info-card__number {
-    font-size: 20px;
+    font-size: clamp(15px, 1.9dvh, 19px);
   }
 
   .contact-actions {
-    margin-top: 20px;
-    padding: 0;
-    max-width: 560px;
-    gap: 18px;
+    grid-area: actions;
+    max-width: 520px;
+    gap: 16px;
   }
 
   .contact-btn {
-    min-height: 54px;
-    font-size: 17px;
-    border-radius: 14px;
-  }
-
-  .contact-btn__icon {
-    width: 22px;
-    height: 22px;
+    min-height: clamp(44px, 5.5dvh, 54px);
+    font-size: clamp(14.5px, 1.8dvh, 17px);
   }
 
   .contact-address-section {
-    margin-top: 28px;
+    grid-area: address;
+    height: 100%;
+    align-self: stretch;
   }
 
   .contact-address-card {
-    min-height: 290px;
-    border-radius: 22px;
-    background: linear-gradient(90deg, #fbf0e0 0%, #f9ebd6 52%, #f4dfc1 100%);
-  }
-
-  /* Keep the Tamil Nadu temple illustration unstretched on the right half of desktop */
-  .contact-address-card__bg {
-    left: auto;
-    right: 0;
-    width: min(64%, 720px);
-    height: 100%;
-    object-fit: cover;
-    object-position: right bottom;
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.7) 16%,
-      #000000 32%,
-      #000000 100%
-    );
-    mask-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.7) 16%,
-      #000000 32%,
-      #000000 100%
-    );
+    border-radius: 20px;
   }
 
   .contact-address-card__content {
-    padding: 32px 36px;
-    gap: 20px;
-    max-width: 520px;
-  }
-
-  .contact-address-card__pin {
-    width: 30px;
-    height: 38px;
+    padding: clamp(20px, 3dvh, 34px) clamp(22px, 2.5vw, 34px);
+    gap: 18px;
   }
 
   .contact-address-card__heading {
-    font-size: 22px;
+    font-size: clamp(18px, 2.2dvh, 22px);
   }
 
   .contact-address-card__lines {
-    margin-top: 12px;
-    font-size: 16.5px;
+    margin-top: 10px;
+    font-size: clamp(14px, 1.75dvh, 16.5px);
     line-height: 1.56;
   }
 
@@ -1014,15 +655,7 @@
   }
 }
 
-/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .contact-hero__content,
-  .contact-info-card {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-
   .contact-info-card:hover,
   .contact-btn:hover,
   .contact-maps-link:hover {

@@ -64,31 +64,11 @@ export default function ManufacturingFocus({
   const [floorVisible, setFloorVisible] = useState(false);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
+    const rafId = window.requestAnimationFrame(() => {
       setCardsVisible(true);
       setFloorVisible(true);
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          if (entry.target === cardsGridRef.current) {
-            setCardsVisible(true);
-          }
-          if (entry.target === floorRef.current) {
-            setFloorVisible(true);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -20px 0px' }
-    );
-
-    if (cardsGridRef.current) observer.observe(cardsGridRef.current);
-    if (floorRef.current) observer.observe(floorRef.current);
-
-    return () => observer.disconnect();
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, []);
 
   return (

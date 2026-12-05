@@ -87,7 +87,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 22px 0 18px;
+  padding: clamp(10px, 2dvh, 18px) clamp(14px, 4vw, 22px) 0 clamp(14px, 4vw, 18px);
   background: transparent;
   flex-shrink: 0;
 }
@@ -95,7 +95,7 @@
 .site-header__brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: clamp(8px, 2.4vw, 11px);
   text-decoration: none;
 }
 
@@ -103,9 +103,9 @@
   display: flex;
   flex-direction: column;
   font-family: var(--font-serif-display);
-  font-size: 16.5px;
+  font-size: clamp(14px, 2.1dvh, 17px);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.14;
   color: #f4f7fb;
   letter-spacing: 0.01em;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
@@ -182,8 +182,8 @@
 }
 
 .company-logo--header {
-  width: 56px;
-  height: 56px;
+  width: clamp(40px, 6.4dvh, 56px);
+  height: clamp(40px, 6.4dvh, 56px);
   padding: 1.5px;
   background: #ffffff;
   box-shadow:
@@ -192,8 +192,8 @@
 }
 
 .company-logo--hero {
-  width: 172px;
-  height: 172px;
+  width: clamp(128px, min(44vw, 24dvh), 210px);
+  height: clamp(128px, min(44vw, 24dvh), 210px);
   padding: 2.5px;
   background: #ffffff;
   box-shadow:
@@ -224,14 +224,15 @@
 .home-hero {
   position: relative;
   z-index: 10;
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding: 0 16px;
+  justify-content: center;
+  padding: 0 16px clamp(52px, 11dvh, 112px);
   text-align: center;
-  margin-top: 14.8vh;
+  margin-top: 0;
 }
 
 .home-hero__emblem {
@@ -241,9 +242,9 @@
 }
 
 .home-hero__heading {
-  margin-top: 6.4vh;
+  margin-top: clamp(16px, 3.8dvh, 42px);
   font-family: var(--font-serif-display);
-  font-size: 27px;
+  font-size: clamp(24px, min(7.2vw, 4.8dvh), 38px);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.005em;
@@ -269,11 +270,11 @@
 }
 
 .home-hero__tagline {
-  margin-top: 2.4vh;
+  margin-top: clamp(8px, 1.8dvh, 18px);
   font-family: var(--font-serif-body);
   font-style: italic;
   font-weight: 400;
-  font-size: 12.2px;
+  font-size: clamp(11.5px, min(3.3vw, 2dvh), 16px);
   line-height: 1.3;
   letter-spacing: 0.005em;
   color: var(--text-soft);
@@ -282,8 +283,8 @@
 
 /* G. ORNAMENTAL GOLD DIVIDER */
 .gold-divider {
-  margin-top: 1.45vh;
-  width: 178px;
+  margin-top: clamp(8px, 1.5dvh, 16px);
+  width: clamp(150px, 44vw, 224px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -367,7 +368,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 17.8%;
+  height: clamp(66px, 14.5dvh, 145px);
   z-index: 8;
   pointer-events: none;
   overflow: hidden;
@@ -999,7 +1000,7 @@
   }
 
   .site-header {
-    padding: 24px 44px 0 40px;
+    padding: clamp(14px, 2.2dvh, 24px) clamp(26px, 3vw, 44px) 0 clamp(24px, 2.8vw, 40px);
   }
 
   .site-header__brand {
@@ -1007,35 +1008,36 @@
   }
 
   .company-logo--header {
-    width: 66px;
-    height: 66px;
+    width: clamp(48px, 6.2dvh, 64px);
+    height: clamp(48px, 6.2dvh, 64px);
     padding: 2px;
   }
 
   .site-header__name {
-    font-size: 21px;
+    font-size: clamp(17px, 2.1dvh, 21px);
     line-height: 1.14;
   }
 
   .site-header__menu-btn {
-    width: 46px;
-    height: 44px;
-    gap: 6px;
+    width: 44px;
+    height: 42px;
+    gap: 5.5px;
   }
 
   .site-header__bar {
-    width: 30px;
-    height: 3px;
+    width: 28px;
+    height: 2.8px;
   }
 
   .home-hero {
-    margin-top: clamp(28px, 6.2vh, 72px);
-    padding: 0 32px;
+    margin-top: 0;
+    justify-content: center;
+    padding: 0 32px clamp(64px, 11dvh, 118px);
   }
 
   .company-logo--hero {
-    width: clamp(210px, 24.5vh, 276px);
-    height: clamp(210px, 24.5vh, 276px);
+    width: clamp(160px, 23dvh, 260px);
+    height: clamp(160px, 23dvh, 260px);
     padding: 3.5px;
     box-shadow:
       0 0 0 2.5px rgba(255, 249, 232, 0.94),
@@ -1044,18 +1046,18 @@
   }
 
   .home-hero__heading {
-    margin-top: clamp(24px, 4.4vh, 48px);
-    font-size: clamp(46px, 5.2vh, 62px);
+    margin-top: clamp(16px, 3.6dvh, 42px);
+    font-size: clamp(36px, 5dvh, 60px);
   }
 
   .home-hero__tagline {
-    margin-top: clamp(10px, 1.8vh, 20px);
-    font-size: clamp(18px, 2.1vh, 23px);
+    margin-top: clamp(8px, 1.6dvh, 18px);
+    font-size: clamp(15px, 2dvh, 22px);
   }
 
   .gold-divider {
-    margin-top: clamp(10px, 1.5vh, 18px);
-    width: clamp(250px, 26vh, 300px);
+    margin-top: clamp(8px, 1.4dvh, 16px);
+    width: clamp(210px, 25dvh, 300px);
   }
 
   .home-scroll-wrap {

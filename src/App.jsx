@@ -5,7 +5,8 @@ import LoomModels from './pages/LoomModels';
 import ManufacturingFocus from './pages/ManufacturingFocus';
 import Contact from './pages/Contact';
 import NavigationDrawer from './components/NavigationDrawer';
-import Footer from './components/Footer';
+import ScreenLayout from './components/ScreenLayout';
+import { getRouteIndex } from './routes/routes';
 import { LOOM_MODELS } from './data/loomModels';
 
 function parseLocation(pathname) {
@@ -41,13 +42,16 @@ export default function App() {
   const [locationState, setLocationState] = useState(() =>
     parseLocation(window.location.pathname)
   );
+  const [transitionDir, setTransitionDir] = useState('none');
   const [routeNotice, setRouteNotice] = useState('');
 
   const { route: activeRoute, modelId: activeModelId } = locationState;
 
   useEffect(() => {
     const handlePopState = () => {
-      setLocationState(parseLocation(window.location.pathname));
+      const next = parseLocation(window.location.pathname);
+      setTransitionDir('none');
+      setLocationState(next);
       setMenuOpen(false);
     };
     window.addEventListener('popstate', handlePopState);
@@ -77,7 +81,7 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [routeNotice]);
 
-  const navigateTo = useCallback((targetPath) => {
+  const navigateTo = useCallback((targetPath, explicitDirection) => {
     const next = parseLocation(targetPath);
     const canonicalPath =
       next.route === '/loom-models' && next.modelId
@@ -85,11 +89,22 @@ export default function App() {
         : next.route;
 
     setMenuOpen(false);
-    setLocationState(next);
+    setLocationState((prev) => {
+      if (explicitDirection) {
+        setTransitionDir(explicitDirection);
+      } else if (prev.route !== next.route) {
+        const prevIdx = getRouteIndex(prev.route);
+        const nextIdx = getRouteIndex(next.route);
+        setTransitionDir(nextIdx > prevIdx ? 'next' : 'prev');
+      } else {
+        setTransitionDir('none');
+      }
+      return next;
+    });
+
     if (window.location.pathname !== canonicalPath) {
       window.history.pushState({}, '', canonicalPath);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const handleOpenMenu = useCallback(() => {
@@ -118,65 +133,68 @@ export default function App() {
 
   const handleSelectLoomModel = useCallback(
     (modelId) => {
-      navigateTo(modelId ? `/loom-models/${modelId}` : '/loom-models');
+      navigateTo(modelId ? `/loom-models/${modelId}` : '/loom-models', 'none');
     },
     [navigateTo]
   );
 
   const handleContactAction = useCallback(() => {
-    navigateTo('/contact-us');
+    navigateTo('/contact-us', 'next');
   }, [navigateTo]);
 
   const handleEmailPendingClick = useCallback(() => {
     setRouteNotice('Official email address is pending owner confirmation.');
   }, []);
 
+  const isOverlayActive = menuOpen || Boolean(activeModelId);
+
   return (
     <div className="app-shell">
-      {activeRoute === '/about-us' ? (
-        <AboutPage
-          onMenuOpen={handleOpenMenu}
-          menuOpen={menuOpen}
-          onBrandClick={handleBrandClick}
-          onNavigateHome={() => navigateTo('/')}
-        />
-      ) : activeRoute === '/loom-models' ? (
-        <LoomModels
-          onMenuOpen={handleOpenMenu}
-          menuOpen={menuOpen}
-          onBrandClick={handleBrandClick}
-          onNavigateHome={() => navigateTo('/')}
-          selectedModelId={activeModelId}
-          onSelectModel={handleSelectLoomModel}
-        />
-      ) : activeRoute === '/manufacturing-focus' ? (
-        <ManufacturingFocus
-          onMenuOpen={handleOpenMenu}
-          menuOpen={menuOpen}
-          onBrandClick={handleBrandClick}
-          onContactClick={handleContactAction}
-        />
-      ) : activeRoute === '/contact-us' ? (
-        <Contact
-          onMenuOpen={handleOpenMenu}
-          menuOpen={menuOpen}
-          onBrandClick={handleBrandClick}
-          onNavigateHome={() => navigateTo('/')}
-        />
-      ) : (
-        <HomePage
-          onMenuOpen={handleOpenMenu}
-          menuOpen={menuOpen}
-          onBrandClick={handleBrandClick}
-        />
-      )}
-
-      <Footer
+      <ScreenLayout
         activeRoute={activeRoute}
-        onSelectRoute={handleSelectRoute}
-        onContactClick={handleContactAction}
+        transitionDir={transitionDir}
+        disableSwipe={isOverlayActive}
+        onNavigate={navigateTo}
         onEmailPendingClick={handleEmailPendingClick}
-      />
+      >
+        {activeRoute === '/about-us' ? (
+          <AboutPage
+            onMenuOpen={handleOpenMenu}
+            menuOpen={menuOpen}
+            onBrandClick={handleBrandClick}
+            onNavigateHome={() => navigateTo('/', 'prev')}
+          />
+        ) : activeRoute === '/loom-models' ? (
+          <LoomModels
+            onMenuOpen={handleOpenMenu}
+            menuOpen={menuOpen}
+            onBrandClick={handleBrandClick}
+            onNavigateHome={() => navigateTo('/', 'prev')}
+            selectedModelId={activeModelId}
+            onSelectModel={handleSelectLoomModel}
+          />
+        ) : activeRoute === '/manufacturing-focus' ? (
+          <ManufacturingFocus
+            onMenuOpen={handleOpenMenu}
+            menuOpen={menuOpen}
+            onBrandClick={handleBrandClick}
+            onContactClick={handleContactAction}
+          />
+        ) : activeRoute === '/contact-us' ? (
+          <Contact
+            onMenuOpen={handleOpenMenu}
+            menuOpen={menuOpen}
+            onBrandClick={handleBrandClick}
+            onNavigateHome={() => navigateTo('/', 'prev')}
+          />
+        ) : (
+          <HomePage
+            onMenuOpen={handleOpenMenu}
+            menuOpen={menuOpen}
+            onBrandClick={handleBrandClick}
+          />
+        )}
+      </ScreenLayout>
 
       <NavigationDrawer
         isOpen={menuOpen}

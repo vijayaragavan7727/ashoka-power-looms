@@ -106,7 +106,13 @@ export default function NavigationDrawer({
                       onSelectRoute(route);
                     }}
                   >
-                    <span className="nav-drawer__link-label">{route.label}</span>
+                    <span className="nav-drawer__link-main">
+                      <span className="nav-drawer__code">{route.code}</span>
+                      <span className="nav-drawer__dash" aria-hidden="true">
+                        –
+                      </span>
+                      <span className="nav-drawer__link-label">{route.label}</span>
+                    </span>
                     {isActive ? (
                       <span className="nav-drawer__badge nav-drawer__badge--active">
                         Current

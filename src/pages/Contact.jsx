@@ -3,7 +3,6 @@ import Header from '../components/Header';
 import '../styles/contact.css';
 
 const CONTACT_BUILDING_IMG = '/images/ashoka-contact-building.png';
-const CONTACT_TEMPLE_BG = '/images/ashoka-contact-temple-bg.png';
 
 const WHATSAPP_URL = 'https://wa.me/916380629867';
 const CALL_URL = 'tel:6380629867';
@@ -285,22 +284,12 @@ export default function Contact({
               </a>
             </section>
 
-            {/* SECTION 8 & 9 — OUR ADDRESS + TAMIL NADU TEMPLE ILLUSTRATION + GOOGLE MAPS */}
+            {/* SECTION 8 & 9 — OUR ADDRESS + GOOGLE MAPS (CLEAN CREAM & GOLD CARD) */}
             <section
               className="contact-address-section"
               aria-labelledby="our-address-heading"
             >
               <div className="contact-address-card">
-                <img
-                  src={CONTACT_TEMPLE_BG}
-                  alt=""
-                  className="contact-address-card__bg"
-                  aria-hidden="true"
-                  loading="eager"
-                  decoding="sync"
-                  draggable={false}
-                />
-
                 <div className="contact-address-card__content">
                   <div className="contact-address-card__pin">
                     <LocationPinIcon className="contact-address-card__pin-svg" />

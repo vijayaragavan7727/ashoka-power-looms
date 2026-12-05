@@ -1,0 +1,470 @@
+/* ==========================================================================
+   ASHOKA POWER LOOMS — FULL-SCREEN ONE-PAGE-AT-A-TIME VIEWPORT SHELL
+   ========================================================================== */
+
+.screen-viewport {
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(
+      ellipse 95% 65% at 50% 45%,
+      rgba(34, 72, 114, 0.45) 0%,
+      rgba(6, 15, 29, 0.92) 82%
+    ),
+    linear-gradient(180deg, #060f1d 0%, #173454 48%, #102132 100%);
+  overscroll-behavior: none;
+  overscroll-behavior-x: none;
+  touch-action: none;
+}
+
+.screen-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #020814;
+}
+
+.screen-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Strip inner legacy viewport/frame chrome inside unified screen-stage */
+.screen-stage > .home-viewport,
+.screen-stage > .about-viewport,
+.screen-stage > .looms-viewport,
+.screen-stage > .focus-viewport,
+.screen-stage > .contact-viewport {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  flex: 1 1 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.screen-stage .home-frame,
+.screen-stage .about-frame,
+.screen-stage .looms-frame,
+.screen-stage .focus-frame,
+.screen-stage .contact-frame {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  flex: 1 1 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+/* Safe-area aware top header padding inside mobile full-screen */
+@media (max-width: 767px) {
+  .screen-stage .site-header {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+}
+
+/* Lightweight Directional Screen Transitions */
+.screen-stage--from-right {
+  animation: screenSlideInRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen-stage--from-left {
+  animation: screenSlideInLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen-stage--fade {
+  animation: screenFadeIn 0.2s ease both;
+}
+
+@keyframes screenSlideInRight {
+  from {
+    opacity: 0.45;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes screenSlideInLeft {
+  from {
+    opacity: 0.45;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   COMPACT FOOTER & NEXT / PREVIOUS NAVIGATION BAR
+   ========================================================================== */
+.compact-footer {
+  position: relative;
+  z-index: 30;
+  flex: 0 0 auto;
+  width: 100%;
+  background: linear-gradient(180deg, #041126 0%, #020a18 100%);
+  border-top: 1px solid rgba(240, 188, 55, 0.32);
+  padding: 6px max(12px, env(safe-area-inset-right))
+    max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.compact-footer__inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.compact-footer__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.compact-footer__nav--home {
+  justify-content: space-between;
+}
+
+.compact-footer__spacer {
+  display: none;
+}
+
+/* Gold & Navy Navigation Buttons */
+.screen-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.screen-nav-btn--prev,
+.screen-nav-btn--home {
+  background: rgba(9, 25, 52, 0.92);
+  border: 1.3px solid rgba(240, 188, 55, 0.56);
+  color: #f6d574;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.screen-nav-btn--prev:hover,
+.screen-nav-btn--home:hover {
+  background: rgba(240, 188, 55, 0.14);
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.screen-nav-btn--next {
+  background: linear-gradient(180deg, #ffe066 0%, #efc034 56%, #d99b18 100%);
+  border: 1.3px solid #ffe794;
+  color: #07152b;
+  font-weight: 700;
+  box-shadow:
+    0 3px 12px rgba(240, 188, 55, 0.28),
+    inset 0 1px 0 rgba(255, 252, 226, 0.85);
+}
+
+.screen-nav-btn--next:hover {
+  filter: brightness(1.05);
+  box-shadow:
+    0 5px 16px rgba(240, 188, 55, 0.42),
+    inset 0 1px 0 rgba(255, 252, 232, 0.95);
+  transform: translateY(-1px);
+}
+
+.screen-nav-btn--explore {
+  padding: 6px 16px;
+}
+
+.screen-nav-btn:active {
+  transform: translateY(0);
+}
+
+.screen-nav-btn__icon {
+  flex-shrink: 0;
+}
+
+/* Step Progress Dots */
+.compact-footer__dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.compact-footer__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(240, 188, 55, 0.3);
+  transition: width 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.compact-footer__dot:hover {
+  background: rgba(240, 188, 55, 0.65);
+}
+
+.compact-footer__dot.is-active {
+  width: 18px;
+  background: linear-gradient(90deg, #ffe27a 0%, #eab42c 100%);
+  border-color: #ffe89a;
+}
+
+/* Compact Footer Meta Strip: WhatsApp, Call, Email + Copyright */
+.compact-footer__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(240, 188, 55, 0.14);
+}
+
+.compact-footer__contacts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compact-footer__icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.compact-footer__icon-btn:hover {
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+  background: rgba(240, 188, 55, 0.16);
+  transform: translateY(-1px);
+}
+
+.compact-footer__icon-svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.compact-footer__copy {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 400;
+  color: rgba(224, 234, 246, 0.78);
+  white-space: nowrap;
+}
+
+/* Very narrow screens (< 390px) when Contact page shows long prev label */
+@media (max-width: 389px) {
+  .screen-nav-btn {
+    padding: 5px 10px;
+    font-size: 11.5px;
+    min-height: 32px;
+  }
+
+  .compact-footer__dots {
+    gap: 4px;
+  }
+
+  .compact-footer__dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .compact-footer__dot.is-active {
+    width: 14px;
+  }
+}
+
+/* ==========================================================================
+   TABLET & DESKTOP (>= 768px) — PRESERVE APPROVED ROUNDED OUTER FRAME
+   ========================================================================== */
+@media (min-width: 768px) {
+  .screen-viewport {
+    padding: 12px 16px;
+  }
+
+  .screen-frame {
+    max-width: 1872px;
+    border-radius: 26px;
+    border: 1.5px solid var(--border-silver);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 14px 40px rgba(0, 0, 0, 0.58);
+  }
+
+  .compact-footer {
+    padding: 8px 26px;
+  }
+
+  .compact-footer__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .compact-footer__nav {
+    flex: 1 1 auto;
+    order: 2;
+    justify-content: flex-end;
+    gap: 14px;
+  }
+
+  .compact-footer__meta {
+    order: 1;
+    padding-top: 0;
+    border-top: none;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .compact-footer__icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .compact-footer__icon-svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .compact-footer__copy {
+    font-size: 12px;
+  }
+
+  .screen-nav-btn {
+    min-height: 36px;
+    padding: 7px 18px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .screen-viewport {
+    padding: 14px 22px;
+  }
+
+  .screen-frame {
+    border-radius: 28px;
+  }
+
+  .compact-footer {
+    padding: 9px 36px;
+  }
+}
+
+/* Navigation drawer numbered prefix */
+.nav-drawer__link-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nav-drawer__code {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-main);
+  opacity: 0.9;
+}
+
+.nav-drawer__dash {
+  color: rgba(240, 188, 55, 0.55);
+  font-weight: 400;
+}
+
+/* Toast lifted above compact footer bar */
+.route-toast {
+  bottom: 92px;
+}
+
+@media (min-width: 768px) {
+  .route-toast {
+    bottom: 70px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .screen-stage--from-right,
+  .screen-stage--from-left,
+  .screen-stage--fade {
+    animation: none;
+  }
+
+  .screen-nav-btn:hover,
+  .compact-footer__icon-btn:hover {
+    transform: none;
+  }
+}
