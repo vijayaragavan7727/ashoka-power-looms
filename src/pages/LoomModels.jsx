@@ -1,8 +1,110 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Header from '../components/Header';
 import { LOOM_MODELS } from '../data/loomModels';
 import '../styles/loom-models.css';
+
+// Module-level cache of already-loaded image URLs to prevent redundant fetches
+// and enable instant zero-flash switching across loom models and revisits.
+const loadedImageUrls = new Set();
+const preloadingUrls = new Set();
+
+function preloadImageUrl(url) {
+  if (!url || loadedImageUrls.has(url) || preloadingUrls.has(url)) return;
+  preloadingUrls.add(url);
+  const img = new window.Image();
+  img.decoding = 'async';
+  img.onload = () => {
+    loadedImageUrls.add(url);
+    preloadingUrls.delete(url);
+  };
+  img.onerror = () => {
+    preloadingUrls.delete(url);
+  };
+  img.src = url;
+}
+
+function useIsDesktopGrid() {
+  const [isDesktop, setIsDesktop] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(min-width: 768px)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (event) => setIsDesktop(event.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isDesktop;
+}
+
+function LoomImage({
+  src,
+  fallbackSrc,
+  alt,
+  width,
+  height,
+  className,
+  loading = 'eager',
+  fetchPriority,
+  onReady,
+}) {
+  const [currentSrc, setCurrentSrc] = useState(src);
+  const [loaded, setLoaded] = useState(() => loadedImageUrls.has(src));
+  const imgRef = useRef(null);
+
+  useEffect(() => {
+    setCurrentSrc(src);
+    setLoaded(loadedImageUrls.has(src));
+  }, [src]);
+
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      loadedImageUrls.add(currentSrc);
+      setLoaded(true);
+      onReady?.();
+    }
+  }, [currentSrc, onReady]);
+
+  const handleLoad = () => {
+    loadedImageUrls.add(currentSrc);
+    setLoaded(true);
+    onReady?.();
+  };
+
+  const handleError = () => {
+    if (fallbackSrc && currentSrc !== fallbackSrc) {
+      setCurrentSrc(fallbackSrc);
+      setLoaded(loadedImageUrls.has(fallbackSrc));
+    } else {
+      setLoaded(true);
+    }
+  };
+
+  return (
+    <span className={`loom-img-wrap ${loaded ? 'is-loaded' : 'is-loading'}`}>
+      <img
+        ref={imgRef}
+        src={currentSrc}
+        alt={alt}
+        width={width}
+        height={height}
+        className={`${className} ${loaded ? 'is-loaded' : ''}`}
+        loading={loading}
+        decoding="async"
+        fetchPriority={fetchPriority}
+        onLoad={handleLoad}
+        onError={handleError}
+        draggable={false}
+      />
+    </span>
+  );
+}
 
 function GoldArrowIcon() {
   return (
@@ -53,6 +155,7 @@ export default function LoomModels({
   selectedModelId,
   onSelectModel,
 }) {
+  const isDesktopGrid = useIsDesktopGrid();
   const selectedModel =
     LOOM_MODELS.find((item) => item.id === selectedModelId) || null;
 
@@ -82,6 +185,25 @@ export default function LoomModels({
   }, [selectedModelId]);
 
   const activeCarouselModel = LOOM_MODELS[carouselIndex] || LOOM_MODELS[0];
+
+  // Preload adjacent model image first, then gently warm remaining models
+  // once the visible active machine image is ready.
+  const preloadAdjacentModels = useCallback(() => {
+    const nextIdx = (carouselIndex + 1) % LOOM_MODELS.length;
+    const prevIdx =
+      carouselIndex === 0 ? LOOM_MODELS.length - 1 : carouselIndex - 1;
+    preloadImageUrl(LOOM_MODELS[nextIdx]?.image);
+    preloadImageUrl(LOOM_MODELS[prevIdx]?.image);
+    LOOM_MODELS.forEach((m) => {
+      preloadImageUrl(m.image);
+      preloadImageUrl(m.thumbnail);
+    });
+  }, [carouselIndex]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(preloadAdjacentModels, 180);
+    return () => window.clearTimeout(timer);
+  }, [preloadAdjacentModels]);
 
   const handlePrevModel = () => {
     setCarouselIndex((prev) =>
@@ -288,7 +410,9 @@ export default function LoomModels({
                           m.id === selectedModel.id ? 'is-active' : ''
                         }`}
                         onClick={() => onSelectModel(m.id)}
-                        aria-current={m.id === selectedModel.id ? 'true' : undefined}
+                        aria-current={
+                          m.id === selectedModel.id ? 'true' : undefined
+                        }
                       >
                         {m.code}
                       </button>
@@ -298,12 +422,15 @@ export default function LoomModels({
 
                 <div className="loom-detail__card">
                   <div className="loom-detail__media">
-                    <img
+                    <LoomImage
                       src={selectedModel.image}
+                      fallbackSrc={selectedModel.fallbackImage}
                       alt={selectedModel.imageAlt}
+                      width={selectedModel.width}
+                      height={selectedModel.height}
                       className="loom-detail__img"
                       loading="eager"
-                      decoding="sync"
+                      fetchPriority="high"
                     />
                   </div>
 
@@ -442,170 +569,195 @@ export default function LoomModels({
               </section>
             ) : (
               /* RESPONSIVE SINGLE-SCREEN CATALOGUE:
-                 - Mobile (<= 767px): Interactive Horizontal Carousel + 4-Model Selector Grid
-                 - Tablet/Desktop (>= 768px): All 4 Approved Product Rows in Balanced 2x2 Grid */
+                 Mount only the active viewport layout so hidden images are never fetched */
               <section
                 className="looms-catalogue"
                 aria-label="Loom Models Catalogue"
               >
-                {/* MOBILE INTERACTIVE HORIZONTAL PRODUCT CAROUSEL */}
-                <div
-                  className="looms-carousel"
-                  data-swipe-ignore="true"
-                  onTouchStart={handleCarouselTouchStart}
-                  onTouchEnd={handleCarouselTouchEnd}
-                >
-                  <article
-                    key={activeCarouselModel.id}
-                    className="loom-row loom-row--featured"
-                  >
-                    <div
-                      className="loom-row__media"
-                      onClick={() => onSelectModel(activeCarouselModel.id)}
-                    >
-                      <img
-                        src={activeCarouselModel.image}
-                        alt={activeCarouselModel.imageAlt}
-                        className="loom-row__img"
-                        loading="eager"
-                        decoding="sync"
-                      />
-                    </div>
-
-                    <div className="loom-row__content">
-                      <div className="loom-row__info">
-                        <span className="loom-row__index">
-                          {activeCarouselModel.code} / 04
-                        </span>
-                        <h2 className="loom-row__title">
-                          {activeCarouselModel.displayTitle}
-                        </h2>
-                        <p className="loom-row__desc">
-                          {activeCarouselModel.shortDescription}
-                        </p>
-                      </div>
-
-                      <button
-                        type="button"
-                        className="loom-row__arrow-btn"
-                        onClick={() => onSelectModel(activeCarouselModel.id)}
-                        aria-label={`View details for ${activeCarouselModel.displayTitle}`}
-                      >
-                        <GoldArrowIcon />
-                      </button>
-                    </div>
-                  </article>
-
-                  {/* Carousel Controls */}
+                {!isDesktopGrid ? (
+                  /* MOBILE INTERACTIVE HORIZONTAL PRODUCT CAROUSEL */
                   <div
-                    className="looms-carousel__controls"
-                    aria-label="Browse loom models"
+                    className="looms-carousel"
+                    data-swipe-ignore="true"
+                    onTouchStart={handleCarouselTouchStart}
+                    onTouchEnd={handleCarouselTouchEnd}
                   >
-                    <button
-                      type="button"
-                      className="looms-carousel__arrow"
-                      onClick={handlePrevModel}
-                      aria-label="Previous loom model"
-                    >
-                      <ChevronLeft size={16} strokeWidth={2.3} aria-hidden="true" />
-                      <span>Prev</span>
-                    </button>
-
-                    <span className="looms-carousel__counter" aria-live="polite">
-                      Model {activeCarouselModel.code} of 04
-                    </span>
-
-                    <button
-                      type="button"
-                      className="looms-carousel__arrow"
-                      onClick={handleNextModel}
-                      aria-label="Next loom model"
-                    >
-                      <span>Next</span>
-                      <ChevronRight size={16} strokeWidth={2.3} aria-hidden="true" />
-                    </button>
-                  </div>
-
-                  {/* All 4 Models Compact Selector Grid (2x2 on mobile) */}
-                  <div
-                    className="looms-thumbs"
-                    role="tablist"
-                    aria-label="Select loom model"
-                  >
-                    {LOOM_MODELS.map((model, idx) => {
-                      const isActive = idx === carouselIndex;
-                      return (
-                        <button
-                          key={model.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          className={`looms-thumb ${isActive ? 'is-active' : ''}`}
-                          onClick={() => setCarouselIndex(idx)}
-                        >
-                          <span className="looms-thumb__media">
-                            <img
-                              src={model.image}
-                              alt=""
-                              className="looms-thumb__img"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          </span>
-                          <span className="looms-thumb__text">
-                            <span className="looms-thumb__code">{model.code}</span>
-                            <span className="looms-thumb__name">{model.name}</span>
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* TABLET & DESKTOP 2x2 PRODUCT GRID (ALL 4 MODELS VISIBLE AT ONCE) */}
-                <div className="looms-list">
-                  {LOOM_MODELS.map((model, index) => (
-                    <article
-                      key={model.id}
-                      className="loom-row"
-                      style={{ '--row-index': index }}
-                    >
+                    <article className="loom-row loom-row--featured">
                       <div
                         className="loom-row__media"
-                        onClick={() => onSelectModel(model.id)}
+                        onClick={() => onSelectModel(activeCarouselModel.id)}
                       >
-                        <img
-                          src={model.image}
-                          alt={model.imageAlt}
+                        <LoomImage
+                          src={activeCarouselModel.image}
+                          fallbackSrc={activeCarouselModel.fallbackImage}
+                          alt={activeCarouselModel.imageAlt}
+                          width={activeCarouselModel.width}
+                          height={activeCarouselModel.height}
                           className="loom-row__img"
-                          loading={index < 2 ? 'eager' : 'lazy'}
-                          decoding="sync"
+                          loading="eager"
+                          fetchPriority="high"
+                          onReady={preloadAdjacentModels}
                         />
                       </div>
 
                       <div className="loom-row__content">
                         <div className="loom-row__info">
-                          <span className="loom-row__index">{model.code}</span>
+                          <span className="loom-row__index">
+                            {activeCarouselModel.code} / 04
+                          </span>
                           <h2 className="loom-row__title">
-                            {model.displayTitle}
+                            {activeCarouselModel.displayTitle}
                           </h2>
                           <p className="loom-row__desc">
-                            {model.shortDescription}
+                            {activeCarouselModel.shortDescription}
                           </p>
                         </div>
 
                         <button
                           type="button"
                           className="loom-row__arrow-btn"
-                          onClick={() => onSelectModel(model.id)}
-                          aria-label={`View details for ${model.displayTitle}`}
+                          onClick={() => onSelectModel(activeCarouselModel.id)}
+                          aria-label={`View details for ${activeCarouselModel.displayTitle}`}
                         >
                           <GoldArrowIcon />
                         </button>
                       </div>
                     </article>
-                  ))}
-                </div>
+
+                    {/* Carousel Controls */}
+                    <div
+                      className="looms-carousel__controls"
+                      aria-label="Browse loom models"
+                    >
+                      <button
+                        type="button"
+                        className="looms-carousel__arrow"
+                        onClick={handlePrevModel}
+                        aria-label="Previous loom model"
+                      >
+                        <ChevronLeft
+                          size={16}
+                          strokeWidth={2.3}
+                          aria-hidden="true"
+                        />
+                        <span>Prev</span>
+                      </button>
+
+                      <span
+                        className="looms-carousel__counter"
+                        aria-live="polite"
+                      >
+                        Model {activeCarouselModel.code} of 04
+                      </span>
+
+                      <button
+                        type="button"
+                        className="looms-carousel__arrow"
+                        onClick={handleNextModel}
+                        aria-label="Next loom model"
+                      >
+                        <span>Next</span>
+                        <ChevronRight
+                          size={16}
+                          strokeWidth={2.3}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+
+                    {/* All 4 Models Dedicated Lightweight WebP Thumbnails */}
+                    <div
+                      className="looms-thumbs"
+                      role="tablist"
+                      aria-label="Select loom model"
+                    >
+                      {LOOM_MODELS.map((model, idx) => {
+                        const isActive = idx === carouselIndex;
+                        return (
+                          <button
+                            key={model.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            className={`looms-thumb ${isActive ? 'is-active' : ''}`}
+                            onClick={() => setCarouselIndex(idx)}
+                          >
+                            <span className="looms-thumb__media">
+                              <LoomImage
+                                src={model.thumbnail}
+                                fallbackSrc={model.fallbackImage}
+                                alt=""
+                                width={model.thumbWidth}
+                                height={model.thumbHeight}
+                                className="looms-thumb__img"
+                                loading={isActive ? 'eager' : 'lazy'}
+                                fetchPriority="low"
+                              />
+                            </span>
+                            <span className="looms-thumb__text">
+                              <span className="looms-thumb__code">
+                                {model.code}
+                              </span>
+                              <span className="looms-thumb__name">
+                                {model.name}
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  /* TABLET & DESKTOP 2x2 PRODUCT GRID (ALL 4 MODELS VISIBLE AT ONCE) */
+                  <div className="looms-list">
+                    {LOOM_MODELS.map((model, index) => (
+                      <article
+                        key={model.id}
+                        className="loom-row"
+                        style={{ '--row-index': index }}
+                      >
+                        <div
+                          className="loom-row__media"
+                          onClick={() => onSelectModel(model.id)}
+                        >
+                          <LoomImage
+                            src={model.image}
+                            fallbackSrc={model.fallbackImage}
+                            alt={model.imageAlt}
+                            width={model.width}
+                            height={model.height}
+                            className="loom-row__img"
+                            loading="eager"
+                            fetchPriority={index === 0 ? 'high' : 'auto'}
+                          />
+                        </div>
+
+                        <div className="loom-row__content">
+                          <div className="loom-row__info">
+                            <span className="loom-row__index">
+                              {model.code}
+                            </span>
+                            <h2 className="loom-row__title">
+                              {model.displayTitle}
+                            </h2>
+                            <p className="loom-row__desc">
+                              {model.shortDescription}
+                            </p>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="loom-row__arrow-btn"
+                            onClick={() => onSelectModel(model.id)}
+                            aria-label={`View details for ${model.displayTitle}`}
+                          >
+                            <GoldArrowIcon />
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
               </section>
             )}
           </div>

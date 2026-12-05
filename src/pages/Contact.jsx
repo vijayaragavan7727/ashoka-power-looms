@@ -7,10 +7,13 @@ const CONTACT_BUILDING_IMG = '/images/ashoka-contact-building.png';
 const WHATSAPP_URL = 'https://wa.me/916380629867';
 const CALL_URL = 'tel:6380629867';
 const GPAY_CALL_URL = 'tel:9865088529';
-const FULL_ADDRESS =
-  '4/118-1, Pethampatti, Murungapatti (Po.), Sivathapuram (Via), Salem Dt. - 636 307, Tamil Nadu, India.';
-const GOOGLE_MAPS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-  FULL_ADDRESS
+const MAPS_DESTINATION =
+  'Ashoka Power Looms, 4/118-1, Pethampatti, Murungapatti, Sivathapuram, Salem, Tamil Nadu 636307, India';
+const GOOGLE_MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+  MAPS_DESTINATION
+)}&travelmode=driving`;
+const GOOGLE_MAPS_VIEW_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  MAPS_DESTINATION
 )}`;
 
 function WhatsAppIcon({ className = '' }) {
@@ -311,15 +314,29 @@ export default function Contact({
                       <span>Tamil Nadu, India.</span>
                     </address>
 
-                    <a
-                      href={GOOGLE_MAPS_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="contact-maps-link"
-                    >
-                      <span>Get Directions</span>
-                      <DirectionsIcon className="contact-maps-link__icon" />
-                    </a>
+                    <div className="contact-maps-actions">
+                      <a
+                        href={GOOGLE_MAPS_DIRECTIONS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="contact-maps-link"
+                        aria-label="Get driving directions to Ashoka Power Looms on Google Maps"
+                      >
+                        <span>Get Directions</span>
+                        <DirectionsIcon className="contact-maps-link__icon" />
+                      </a>
+
+                      <a
+                        href={GOOGLE_MAPS_VIEW_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="contact-maps-link contact-maps-link--secondary"
+                        aria-label="View Ashoka Power Looms on Google Maps"
+                      >
+                        <span>View on Maps</span>
+                        <DirectionsIcon className="contact-maps-link__icon" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
