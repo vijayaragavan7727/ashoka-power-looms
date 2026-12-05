@@ -76,3 +76,54 @@ a:focus-visible {
   min-height: 100vh;
   overflow-x: hidden;
 }
+
+/* ==========================================================================
+   GLOBAL FULL-SCREEN MOBILE LAYOUT (<= 767px)
+   Removes artificial outer phone-mockup frame, side gutters, and outer border
+   so all pages & footer render edge-to-edge across the full mobile viewport.
+   Desktop (>= 768px / 1920x1080) preserves the approved rounded outer frame.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .app-shell .home-viewport,
+  .app-shell .about-viewport,
+  .app-shell .looms-viewport,
+  .app-shell .focus-viewport,
+  .app-shell .contact-viewport,
+  .app-shell .apl-footer-viewport {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .app-shell .home-viewport {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .app-shell .about-viewport,
+  .app-shell .looms-viewport,
+  .app-shell .focus-viewport,
+  .app-shell .contact-viewport {
+    min-height: 0;
+  }
+
+  .app-shell .home-frame,
+  .app-shell .about-frame,
+  .app-shell .looms-frame,
+  .app-shell .focus-frame,
+  .app-shell .contact-frame,
+  .app-shell .apl-footer-frame {
+    width: 100%;
+    max-width: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .app-shell .home-frame {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
