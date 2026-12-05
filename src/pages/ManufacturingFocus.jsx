@@ -152,7 +152,7 @@ export default function ManufacturingFocus({
               >
                 <img
                   src={MANUFACTURING_FLOOR_IMG}
-                  alt="Ashoka Power Looms manufacturing floor with rows of blue and white power looms"
+                  alt="Ashoka Power Looms manufacturing floor featuring a green power loom in the foreground and multiple weaving looms in the background"
                   className="focus-floor__img"
                   loading="eager"
                   decoding="sync"

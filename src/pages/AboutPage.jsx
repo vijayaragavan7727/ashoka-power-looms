@@ -3,7 +3,7 @@ import Header from '../components/Header';
 import '../styles/about.css';
 
 const ABOUT_HERO_BG = '/images/ashoka-about-hero-bg-clean.png';
-const ABOUT_FACTORY_IMG = '/images/ashoka-about-factory-clean.png';
+const ABOUT_FACTORY_IMG = '/images/ashoka-manufacturing-floor.png';
 
 function DiamondIcon() {
   return (
@@ -315,7 +315,7 @@ export default function AboutPage({
               <figure className="about-factory__figure">
                 <img
                   src={ABOUT_FACTORY_IMG}
-                  alt="Ashoka Power Looms manufacturing floor with rows of blue and white industrial power looms"
+                  alt="Ashoka Power Looms manufacturing floor featuring a green power loom in the foreground and rows of weaving looms in the background"
                   className="about-factory__img"
                   loading="eager"
                   decoding="sync"

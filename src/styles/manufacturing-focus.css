@@ -244,7 +244,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 74%;
   display: block;
 }
 
@@ -427,10 +427,12 @@
 
   .focus-floor-section {
     margin: 0;
+    width: 100%;
     height: auto;
     min-height: 0;
-    max-height: clamp(230px, 44dvh, 430px);
-    aspect-ratio: 327 / 130;
+    max-height: clamp(240px, 48dvh, 470px);
+    aspect-ratio: 4 / 3;
+    justify-self: center;
   }
 
   .focus-floor__figure {
@@ -439,7 +441,7 @@
   }
 
   .focus-floor__img {
-    object-position: center top;
+    object-position: center center;
   }
 
   .focus-floor__arch {
