@@ -55,11 +55,74 @@ export const CONTACTS = [
   },
 ];
 
-export const PRODUCTS = [
+// A. TRADITIONAL LOOM CONFIGURATIONS (Source: Original Business Card)
+// Only verified supplied photographs are assigned; models awaiting dedicated
+// photographs display an explicit placeholder instead of misrepresenting another machine.
+export const TRADITIONAL_LOOMS = [
+  {
+    id: 'loom-1x2',
+    code: '01',
+    name: '1×2 Loom',
+    category: 'Traditional Loom Configuration',
+    image: '/images/looms/loom-1x2.webp',
+    fallbackImage: '/images/looms/loom-1x2.png',
+    width: 800,
+    height: 608,
+    imageAlt: 'Ashoka Power Looms — 1×2 Loom machine photograph',
+  },
+  {
+    id: 'loom-1x4-under-pick',
+    code: '02',
+    name: '1×4 Under Pick Loom',
+    category: 'Traditional Loom Configuration',
+    image: '/images/looms/loom-1x4-under-pick.webp',
+    fallbackImage: '/images/looms/loom-1x4-under-pick.png',
+    width: 800,
+    height: 608,
+    imageAlt: 'Ashoka Power Looms — 1×4 Under Pick Loom machine photograph',
+  },
+  {
+    id: 'loom-2x2',
+    code: '03',
+    name: '2×2 Loom',
+    category: 'Traditional Loom Configuration',
+    image: null,
+    fallbackImage: null,
+    width: 800,
+    height: 608,
+    imageAlt: '2×2 Loom — actual machine photograph pending',
+  },
+  {
+    id: 'loom-4x4-pick-pick',
+    code: '04',
+    name: '4×4 Pick & Pick Loom',
+    category: 'Traditional Loom Configuration',
+    image: null,
+    fallbackImage: null,
+    width: 800,
+    height: 608,
+    imageAlt: '4×4 Pick & Pick Loom — actual machine photograph pending',
+  },
+  {
+    id: 'loom-7-shuttle',
+    code: '05',
+    name: '7 Shuttle Loom',
+    category: 'Traditional Loom Configuration',
+    image: null,
+    fallbackImage: null,
+    width: 800,
+    height: 608,
+    imageAlt: '7 Shuttle Loom — actual machine photograph pending',
+  },
+];
+
+// B. SPECIALIZED MACHINERY
+export const SPECIALIZED_PRODUCTS = [
   {
     id: 'rapier-looms',
-    code: '01',
+    code: '06',
     name: 'Rapier Looms',
+    category: 'Specialized Machinery',
     specLabel: 'Available Sizes',
     specValue: '150 cm to 300 cm Width',
     image: '/images/looms/loom-2x2.webp',
@@ -80,8 +143,9 @@ export const PRODUCTS = [
   },
   {
     id: 'electronic-jacquard',
-    code: '02',
+    code: '07',
     name: 'Electronic Jacquard',
+    category: 'Specialized Machinery',
     specLabel: 'Available Hooks',
     specValue: '960, 1280, 1536, up to 5,120 Hooks',
     image: '/images/looms/loom-4x4-pick-pick.webp',
@@ -102,6 +166,11 @@ export const PRODUCTS = [
   },
 ];
 
+export const ALL_PRODUCTS = [...TRADITIONAL_LOOMS, ...SPECIALIZED_PRODUCTS];
+
+// Preserve PRODUCTS alias pointing to specialized machinery for backward compatibility
+export const PRODUCTS = SPECIALIZED_PRODUCTS;
+
 export const NAV_ITEMS = [
   { id: 'home', label: 'Home', type: 'section', target: 'home', path: '/' },
   { id: 'about', label: 'About Us', type: 'section', target: 'about', path: '/#about' },
@@ -114,5 +183,5 @@ export const NAV_ITEMS = [
     path: '/#manufacturing',
   },
   { id: 'career', label: 'Career', type: 'route', target: '/career', path: '/career' },
-  { id: 'contact', label: 'Contact Us', type: 'section', target: 'contact', path: '/#contact' },
+  { id: 'contact', label: 'Contact Us', type: 'route', target: '/contact', path: '/contact' },
 ];

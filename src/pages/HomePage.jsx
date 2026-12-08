@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import {
-  Phone,
   ArrowRight,
   CheckCircle2,
   Cpu,
@@ -10,35 +9,41 @@ import {
   Layers,
   Crosshair,
   Headphones,
-  MessageCircle,
-  Smartphone,
+  Camera,
 } from 'lucide-react';
-import { COMPANY, CONTACTS, PRODUCTS } from '../data/companyData';
-import ContactSection from '../components/ContactSection';
+import {
+  COMPANY,
+  TRADITIONAL_LOOMS,
+  SPECIALIZED_PRODUCTS,
+} from '../data/companyData';
 
 const MANUFACTURING_STEPS = [
   {
     id: 'laser-cut',
     title: 'Laser-Cut Frames',
-    detail: 'Every structural frame and plate is laser-cut in-house for dimensional consistency.',
+    detail:
+      'Every structural frame and plate is laser-cut in-house for dimensional consistency.',
     Icon: Crosshair,
   },
   {
     id: 'drilled',
     title: 'Precision Drilling',
-    detail: 'Accurate hole alignment and assembly geometry machined directly inside our plant.',
+    detail:
+      'Accurate hole alignment and assembly geometry machined directly inside our plant.',
     Icon: Layers,
   },
   {
     id: 'cnc-turned',
     title: 'CNC-Turned Components',
-    detail: 'Shafts, rollers, and mechanical parts CNC-turned right at our own facility.',
+    detail:
+      'Shafts, rollers, and mechanical parts CNC-turned right at our own facility.',
     Icon: Cog,
   },
   {
     id: 'final-assembly',
     title: 'Complete Final Assembly',
-    detail: 'Zero outsourcing—assembled, fitted, and checked under one roof before delivery.',
+    detail:
+      'Zero outsourcing—assembled, fitted, and checked under one roof before delivery.',
     Icon: Wrench,
   },
 ];
@@ -74,12 +79,7 @@ const ABOUT_PILLARS = [
   },
 ];
 
-export default function HomePage({
-  preselectedProduct,
-  onProductEnquiry,
-  onNavigate,
-}) {
-  // Subtle scroll-triggered section reveal
+export default function HomePage({ onProductEnquiry, onNavigate }) {
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll('.reveal'));
     if (typeof IntersectionObserver === 'undefined') {
@@ -107,6 +107,7 @@ export default function HomePage({
     <>
       {/* ====================================================================
           SECTION 1 — CORPORATE HERO + GREEN & YELLOW WAVE TRANSITION
+          (Clean corporate focus: zero phone numbers or GPay strip on Homepage)
           ==================================================================== */}
       <section
         id="home"
@@ -114,7 +115,6 @@ export default function HomePage({
         aria-label="Ashoka Power Looms Hero"
       >
         <div className="corp-container corp-hero__grid">
-          {/* Left Column: Identity, Intro, Actions & Contact Preview */}
           <div className="corp-hero__copy">
             <div className="corp-hero__badge">
               <span className="corp-hero__badge-dot" aria-hidden="true" />
@@ -129,9 +129,9 @@ export default function HomePage({
             <p className="corp-hero__tagline">{COMPANY.tagline}</p>
 
             <p className="corp-hero__intro">
-              Precision-engineered Rapier Looms and High-Speed Cam Drive
-              Electronic Jacquards built with 100% in-house manufacturing and
-              complete weaving setups under one roof.
+              Precision-engineered traditional power looms, Rapier Looms, and
+              High-Speed Cam Drive Electronic Jacquards built with 100% in-house
+              manufacturing and complete weaving setups under one roof.
             </p>
 
             <div className="corp-hero__ctas">
@@ -148,31 +148,16 @@ export default function HomePage({
               </a>
 
               <a
-                href="/#contact"
+                href="/contact"
                 className="corp-btn corp-btn--hero-outline"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate({ type: 'section', target: 'contact' });
+                  onNavigate({ type: 'route', target: '/contact' });
                 }}
               >
-                <Phone size={16} strokeWidth={2.2} aria-hidden="true" />
                 <span>Contact Us</span>
+                <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
               </a>
-            </div>
-
-            <div className="corp-hero__quick-contacts">
-              {CONTACTS.map((c) => (
-                <a
-                  key={c.id}
-                  href={c.telHref}
-                  className="corp-hero__quick-item"
-                >
-                  <Phone size={14} strokeWidth={2.2} aria-hidden="true" />
-                  <span>
-                    <strong>{c.name}:</strong> {c.phoneDisplay}
-                  </span>
-                </a>
-              ))}
             </div>
           </div>
 
@@ -180,10 +165,7 @@ export default function HomePage({
           <div className="corp-hero__visual">
             <figure className="corp-hero__media-card">
               <picture>
-                <source
-                  srcSet={COMPANY.heroFactoryWebp}
-                  type="image/webp"
-                />
+                <source srcSet={COMPANY.heroFactoryWebp} type="image/webp" />
                 <img
                   src={COMPANY.heroFactoryFallback}
                   alt="Ashoka Power Looms manufacturing floor with green power loom and rows of weaving machinery"
@@ -196,7 +178,9 @@ export default function HomePage({
                 />
               </picture>
               <figcaption className="corp-hero__media-caption">
-                <span className="corp-hero__caption-pill">100% In-House Plant</span>
+                <span className="corp-hero__caption-pill">
+                  100% In-House Plant
+                </span>
                 <span>Sivathapuram, Salem – 636307</span>
               </figcaption>
             </figure>
@@ -221,52 +205,16 @@ export default function HomePage({
             />
             <path
               d="M0,84 C360,122 760,52 1140,86 C1280,98 1375,92 1440,76 L1440,110 L0,110 Z"
-              fill="#0b5d29"
+              fill="#f8f6f0"
             />
           </svg>
         </div>
       </section>
 
       {/* ====================================================================
-          SECTION 2 — DIRECT BUSINESS CONTACT STRIP
-          ==================================================================== */}
-      <section
-        className="corp-contact-strip"
-        aria-label="Direct Management Contact Numbers"
-      >
-        <div className="corp-container corp-contact-strip__grid">
-          <a href={CONTACTS[0].telHref} className="corp-strip-item">
-            <Phone size={16} strokeWidth={2.3} aria-hidden="true" />
-            <span>
-              <strong>{CONTACTS[0].name}</strong> – {CONTACTS[0].phoneDisplay}
-            </span>
-          </a>
-
-          <a href={CONTACTS[0].gpayTelHref} className="corp-strip-item corp-strip-item--gpay">
-            <Smartphone size={16} strokeWidth={2.3} aria-hidden="true" />
-            <span>
-              <strong>GPay</strong> – {CONTACTS[0].gpayDisplay}
-            </span>
-          </a>
-
-          <a href={CONTACTS[1].telHref} className="corp-strip-item">
-            <Phone size={16} strokeWidth={2.3} aria-hidden="true" />
-            <span>
-              <strong>{CONTACTS[1].name}</strong> – {CONTACTS[1].phoneDisplay}
-            </span>
-          </a>
-
-          <a href={CONTACTS[1].gpayTelHref} className="corp-strip-item corp-strip-item--gpay">
-            <Smartphone size={16} strokeWidth={2.3} aria-hidden="true" />
-            <span>
-              <strong>GPay</strong> – {CONTACTS[1].gpayDisplay}
-            </span>
-          </a>
-        </div>
-      </section>
-
-      {/* ====================================================================
-          SECTION 3 — PRODUCTS (RAPIER LOOMS & ELECTRONIC JACQUARD)
+          SECTION 2 — OUR COMPLETE WEAVING MACHINERY
+          A. Traditional Loom Configurations (5 Models)
+          B. Specialized Machinery (2 Models: Rapier Looms & Electronic Jacquard)
           ==================================================================== */}
       <section
         id="products"
@@ -275,104 +223,192 @@ export default function HomePage({
       >
         <div className="corp-container">
           <div className="corp-section-head reveal">
-            <span className="corp-eyebrow">Our Weaving Machinery</span>
+            <span className="corp-eyebrow">Product Catalogue</span>
             <h2 id="products-heading" className="corp-section-title">
-              Precision <span className="text-green">Products</span> Built Under One Roof
+              OUR COMPLETE <span className="text-green">WEAVING MACHINERY</span>
             </h2>
             <p className="corp-section-sub">
-              Engineered for smooth, vibration-free high-speed weaving with
-              genuine spares and reliable serviceability.
+              Manufacturing traditional loom configurations alongside specialized
+              Rapier Looms and Electronic Jacquard systems under one roof.
             </p>
           </div>
 
-          <div className="corp-products__grid">
-            {PRODUCTS.map((product) => (
-              <article
-                key={product.id}
-                id={product.id}
-                className="corp-product-card reveal"
-              >
-                <div className="corp-product-card__media">
-                  <span className="corp-product-card__code">
-                    Product {product.code}
-                  </span>
-                  <picture>
-                    <source srcSet={product.image} type="image/webp" />
-                    <img
-                      src={product.fallbackImage}
-                      alt={product.imageAlt}
-                      width={product.width}
-                      height={product.height}
-                      className="corp-product-card__img"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </picture>
-                </div>
+          {/* A. TRADITIONAL LOOM CONFIGURATIONS (01–05) */}
+          <div className="corp-catalog-group">
+            <div className="corp-catalog-group__head reveal">
+              <span className="corp-catalog-group__tag">Category A</span>
+              <h3 className="corp-catalog-group__title">
+                Traditional Loom Configurations
+              </h3>
+            </div>
 
-                <div className="corp-product-card__body">
-                  <h3 className="corp-product-card__title">{product.name}</h3>
+            <div className="corp-traditional-grid">
+              {TRADITIONAL_LOOMS.map((loom) => (
+                <article
+                  key={loom.id}
+                  id={loom.id}
+                  className="corp-loom-card reveal"
+                >
+                  <div className="corp-loom-card__media">
+                    <span className="corp-product-card__code">
+                      Model {loom.code}
+                    </span>
 
-                  <div className="corp-product-card__spec">
-                    <span className="corp-product-card__spec-label">
-                      {product.specLabel}:
-                    </span>{' '}
-                    <strong className="corp-product-card__spec-value">
-                      {product.specValue}
-                    </strong>
+                    {loom.image ? (
+                      <picture>
+                        <source srcSet={loom.image} type="image/webp" />
+                        <img
+                          src={loom.fallbackImage}
+                          alt={loom.imageAlt}
+                          width={loom.width}
+                          height={loom.height}
+                          className="corp-loom-card__img"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
+                    ) : (
+                      <div
+                        className="corp-loom-placeholder"
+                        role="img"
+                        aria-label={loom.imageAlt}
+                      >
+                        <img
+                          src={COMPANY.logoSvg}
+                          alt=""
+                          width={44}
+                          height={44}
+                          className="corp-loom-placeholder__logo"
+                          aria-hidden="true"
+                          loading="lazy"
+                        />
+                        <div className="corp-loom-placeholder__badge">
+                          <Camera size={15} strokeWidth={2.2} aria-hidden="true" />
+                          <span>Photograph Pending</span>
+                        </div>
+                        <span className="corp-loom-placeholder__note">
+                          Temporary placeholder — actual {loom.name} photograph
+                          will be added once supplied.
+                        </span>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="corp-product-card__desc">
-                    {product.descriptions.map((para) => (
-                      <p key={para}>{para}</p>
-                    ))}
-                  </div>
+                  <div className="corp-loom-card__body">
+                    <h4 className="corp-loom-card__title">{loom.name}</h4>
 
-                  <ul className="corp-product-card__list">
-                    {product.highlights.map((item) => (
-                      <li key={item}>
-                        <CheckCircle2
-                          size={16}
-                          strokeWidth={2.2}
-                          className="corp-product-card__check"
+                    <div className="corp-loom-card__actions">
+                      <button
+                        type="button"
+                        className="corp-btn corp-btn--primary corp-btn--sm"
+                        onClick={() => onProductEnquiry(loom.name)}
+                      >
+                        <span>Product Enquiry</span>
+                        <ArrowRight
+                          size={15}
+                          strokeWidth={2.3}
                           aria-hidden="true"
                         />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="corp-product-card__actions">
-                    <button
-                      type="button"
-                      className="corp-btn corp-btn--primary"
-                      onClick={() => onProductEnquiry(product.name)}
-                    >
-                      <span>Product Enquiry</span>
-                      <ArrowRight size={16} strokeWidth={2.3} aria-hidden="true" />
-                    </button>
-
-                    <a
-                      href={`${CONTACTS[0].whatsappHref}?text=${encodeURIComponent(
-                        `Hello Ashoka Power Looms, I would like details about ${product.name} (${product.specValue}).`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="corp-btn corp-btn--whatsapp-outline"
-                    >
-                      <MessageCircle size={16} strokeWidth={2.2} aria-hidden="true" />
-                      <span>WhatsApp</span>
-                    </a>
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* B. SPECIALIZED MACHINERY (06–07) */}
+          <div className="corp-catalog-group corp-catalog-group--specialized">
+            <div className="corp-catalog-group__head reveal">
+              <span className="corp-catalog-group__tag corp-catalog-group__tag--navy">
+                Category B
+              </span>
+              <h3 className="corp-catalog-group__title">
+                Specialized Machinery
+              </h3>
+            </div>
+
+            <div className="corp-products__grid">
+              {SPECIALIZED_PRODUCTS.map((product) => (
+                <article
+                  key={product.id}
+                  id={product.id}
+                  className="corp-product-card reveal"
+                >
+                  <div className="corp-product-card__media">
+                    <span className="corp-product-card__code">
+                      Product {product.code}
+                    </span>
+                    <picture>
+                      <source srcSet={product.image} type="image/webp" />
+                      <img
+                        src={product.fallbackImage}
+                        alt={product.imageAlt}
+                        width={product.width}
+                        height={product.height}
+                        className="corp-product-card__img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </div>
+
+                  <div className="corp-product-card__body">
+                    <h4 className="corp-product-card__title">{product.name}</h4>
+
+                    <div className="corp-product-card__spec">
+                      <span className="corp-product-card__spec-label">
+                        {product.specLabel}:
+                      </span>{' '}
+                      <strong className="corp-product-card__spec-value">
+                        {product.specValue}
+                      </strong>
+                    </div>
+
+                    <div className="corp-product-card__desc">
+                      {product.descriptions.map((para) => (
+                        <p key={para}>{para}</p>
+                      ))}
+                    </div>
+
+                    <ul className="corp-product-card__list">
+                      {product.highlights.map((item) => (
+                        <li key={item}>
+                          <CheckCircle2
+                            size={16}
+                            strokeWidth={2.2}
+                            className="corp-product-card__check"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="corp-product-card__actions">
+                      <button
+                        type="button"
+                        className="corp-btn corp-btn--primary"
+                        onClick={() => onProductEnquiry(product.name)}
+                      >
+                        <span>Product Enquiry</span>
+                        <ArrowRight
+                          size={16}
+                          strokeWidth={2.3}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* ====================================================================
-          SECTION 4 — IN-HOUSE MANUFACTURING HIGHLIGHT
+          SECTION 3 — IN-HOUSE MANUFACTURING HIGHLIGHT
           ==================================================================== */}
       <section
         id="manufacturing"
@@ -381,7 +417,6 @@ export default function HomePage({
       >
         <div className="corp-container">
           <div className="corp-mfg__layout">
-            {/* Left: Prominent Industrial Green Statement + Engineering Process Grid */}
             <div className="corp-mfg__content reveal">
               <span className="corp-eyebrow corp-eyebrow--gold">
                 In-House Engineering &amp; Machining
@@ -410,14 +445,10 @@ export default function HomePage({
               </div>
             </div>
 
-            {/* Right: Factory & Loom Engineering Visual Stack */}
             <div className="corp-mfg__visuals reveal">
               <figure className="corp-mfg__photo-primary">
                 <picture>
-                  <source
-                    srcSet={COMPANY.heroFactoryWebp}
-                    type="image/webp"
-                  />
+                  <source srcSet={COMPANY.heroFactoryWebp} type="image/webp" />
                   <img
                     src={COMPANY.heroFactoryFallback}
                     alt="Ashoka Power Looms in-house manufacturing floor and assembled looms"
@@ -432,10 +463,7 @@ export default function HomePage({
 
               <figure className="corp-mfg__photo-secondary">
                 <picture>
-                  <source
-                    srcSet={COMPANY.powerLoomWebp}
-                    type="image/webp"
-                  />
+                  <source srcSet={COMPANY.powerLoomWebp} type="image/webp" />
                   <img
                     src={COMPANY.powerLoomFallback}
                     alt="Precision-machined Ashoka Power Loom mechanical frame and gear assembly"
@@ -447,7 +475,8 @@ export default function HomePage({
                   />
                 </picture>
                 <figcaption className="corp-mfg__caption">
-                  Precision-machined frame, gears, and mechanical assemblies built in-plant
+                  Precision-machined frame, gears, and mechanical assemblies
+                  built in-plant
                 </figcaption>
               </figure>
             </div>
@@ -456,7 +485,7 @@ export default function HomePage({
       </section>
 
       {/* ====================================================================
-          SECTION 5 — ABOUT US (FACTUAL COMPANY PROFILE)
+          SECTION 4 — ABOUT US (FACTUAL COMPANY PROFILE)
           ==================================================================== */}
       <section
         id="about"
@@ -478,16 +507,28 @@ export default function HomePage({
               </p>
 
               <p className="corp-about__text">
-                We manufacture Rapier Looms (150 cm to 300 cm Width) and
-                High-Speed Cam Drive Electronic Jacquards (960, 1280, 1536, up
-                to 5,120 Hooks) built with our own &apos;ASHOKA&apos; branded
-                modules. Every frame and component is laser-cut, drilled, and
-                CNC-turned right at our own plant before final assembly,
-                delivering a complete weaving setup including all essential parts
-                and fittings under one roof.
+                We manufacture traditional loom configurations alongside Rapier
+                Looms (150 cm to 300 cm Width) and High-Speed Cam Drive
+                Electronic Jacquards (960, 1280, 1536, up to 5,120 Hooks) built
+                with our own &apos;ASHOKA&apos; branded modules. Every frame and
+                component is laser-cut, drilled, and CNC-turned right at our own
+                plant before final assembly, delivering a complete weaving setup
+                including all essential parts and fittings under one roof.
               </p>
 
               <div className="corp-about__actions">
+                <a
+                  href="/contact"
+                  className="corp-btn corp-btn--green"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate({ type: 'route', target: '/contact' });
+                  }}
+                >
+                  <span>Contact Us</span>
+                  <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+                </a>
+
                 <a
                   href="/career"
                   className="corp-btn corp-btn--navy"
@@ -517,7 +558,8 @@ export default function HomePage({
                   />
                 </picture>
                 <figcaption className="corp-about__figcaption">
-                  Ashoka Power Looms Facility — Sivathapuram (Via), Salem District – 636307
+                  Ashoka Power Looms Facility — Sivathapuram (Via), Salem
+                  District – 636307
                 </figcaption>
               </figure>
             </div>
@@ -536,11 +578,6 @@ export default function HomePage({
           </div>
         </div>
       </section>
-
-      {/* ====================================================================
-          SECTION 6 — CONTACT US (COMPLETE BUSINESS DETAILS + FORM + MAPS)
-          ==================================================================== */}
-      <ContactSection preselectedProduct={preselectedProduct} />
     </>
   );
 }

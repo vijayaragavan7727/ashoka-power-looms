@@ -4,6 +4,17 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 
 const CareerPage = lazy(() => import('./pages/CareerPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+
+const PRODUCT_ANCHORS = new Set([
+  'loom-1x2',
+  'loom-1x4-under-pick',
+  'loom-2x2',
+  'loom-4x4-pick-pick',
+  'loom-7-shuttle',
+  'rapier-looms',
+  'electronic-jacquard',
+]);
 
 function parseRoute(pathname, hash) {
   const clean = pathname.replace(/\/+$/, '') || '/';
@@ -11,7 +22,7 @@ function parseRoute(pathname, hash) {
     return { route: '/career', section: null };
   }
   if (clean === '/contact' || clean === '/contact-us') {
-    return { route: '/', section: 'contact' };
+    return { route: '/contact', section: null };
   }
   if (clean === '/about' || clean === '/about-us') {
     return { route: '/', section: 'about' };
@@ -47,6 +58,8 @@ export default function App() {
   useEffect(() => {
     if (activeRoute === '/career') {
       document.title = 'Career — Join Ashoka Power Looms | Salem, Tamil Nadu';
+    } else if (activeRoute === '/contact') {
+      document.title = 'Contact Us — Ashoka Power Looms | Salem, Tamil Nadu';
     } else {
       document.title =
         'Ashoka Power Looms — Manufacturers of Quality Power Looms | Salem, Tamil Nadu';
@@ -55,7 +68,7 @@ export default function App() {
 
   // Handle scrolling to anchor section or top on route change
   useEffect(() => {
-    if (activeRoute === '/career') {
+    if (activeRoute === '/career' || activeRoute === '/contact') {
       window.scrollTo({ top: 0, behavior: 'auto' });
       return undefined;
     }
@@ -66,10 +79,7 @@ export default function App() {
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           setActiveSection(
-            pendingSection === 'rapier-looms' ||
-              pendingSection === 'electronic-jacquard'
-              ? 'products'
-              : pendingSection
+            PRODUCT_ANCHORS.has(pendingSection) ? 'products' : pendingSection
           );
         }
       }, 60);
@@ -84,7 +94,7 @@ export default function App() {
   // Active section scroll spy on Home
   useEffect(() => {
     if (activeRoute !== '/') return undefined;
-    const sectionIds = ['home', 'products', 'manufacturing', 'about', 'contact'];
+    const sectionIds = ['home', 'products', 'manufacturing', 'about'];
 
     const onScroll = () => {
       const offset = window.scrollY + 140;
@@ -128,23 +138,20 @@ export default function App() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         setActiveSection(
-          targetSection === 'rapier-looms' ||
-            targetSection === 'electronic-jacquard'
-            ? 'products'
-            : targetSection
+          PRODUCT_ANCHORS.has(targetSection) ? 'products' : targetSection
         );
       }
     },
     [activeRoute]
   );
 
-  const handleProductEnquiry = useCallback(
-    (productName) => {
-      setPreselectedProduct(productName);
-      handleNavigate({ type: 'section', target: 'contact' });
-    },
-    [handleNavigate]
-  );
+  const handleProductEnquiry = useCallback((productName) => {
+    setPreselectedProduct(productName);
+    if (window.location.pathname !== '/contact') {
+      window.history.pushState({}, '', '/contact');
+    }
+    setNavState({ route: '/contact', section: null });
+  }, []);
 
   return (
     <div className="corp-app">
@@ -169,9 +176,21 @@ export default function App() {
           >
             <CareerPage onNavigate={handleNavigate} />
           </Suspense>
+        ) : activeRoute === '/contact' ? (
+          <Suspense
+            fallback={
+              <div className="corp-route-loading" role="status">
+                Loading Contact Page…
+              </div>
+            }
+          >
+            <ContactPage
+              preselectedProduct={preselectedProduct}
+              onNavigate={handleNavigate}
+            />
+          </Suspense>
         ) : (
           <HomePage
-            preselectedProduct={preselectedProduct}
             onProductEnquiry={handleProductEnquiry}
             onNavigate={handleNavigate}
           />

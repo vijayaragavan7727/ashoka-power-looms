@@ -1,9 +1,8 @@
 import React from 'react';
-import { Phone, MapPin, ExternalLink } from 'lucide-react';
+import { MapPin, ExternalLink, ArrowRight } from 'lucide-react';
 import {
   COMPANY,
-  CONTACTS,
-  PRODUCTS,
+  SPECIALIZED_PRODUCTS,
   NAV_ITEMS,
   GOOGLE_MAPS_DIRECTIONS_URL,
 } from '../data/companyData';
@@ -71,11 +70,30 @@ export default function Footer({ onNavigate }) {
           </ul>
         </div>
 
-        {/* Column 3: Products */}
+        {/* Column 3: Weaving Machinery */}
         <div className="corp-footer__col">
-          <h3 className="corp-footer__heading">Products</h3>
+          <h3 className="corp-footer__heading">Weaving Machinery</h3>
           <ul className="corp-footer__list">
-            {PRODUCTS.map((product) => (
+            <li>
+              <a
+                href="/#products"
+                className="corp-footer__link"
+                onClick={(e) =>
+                  handleNav(e, {
+                    id: 'products',
+                    type: 'section',
+                    target: 'products',
+                    path: '/#products',
+                  })
+                }
+              >
+                Traditional Loom Configurations
+                <span className="corp-footer__sub-spec">
+                  1×2, 1×4 Under Pick, 2×2, 4×4 Pick &amp; Pick, 7 Shuttle
+                </span>
+              </a>
+            </li>
+            {SPECIALIZED_PRODUCTS.map((product) => (
               <li key={product.id}>
                 <a
                   href={`/#${product.id}`}
@@ -99,26 +117,11 @@ export default function Footer({ onNavigate }) {
           </ul>
         </div>
 
-        {/* Column 4: Contact & Plant Address */}
+        {/* Column 4: Plant Location & Contact Page Link */}
         <div className="corp-footer__col">
-          <h3 className="corp-footer__heading">Contact &amp; Plant Address</h3>
-          <div className="corp-footer__contacts">
-            {CONTACTS.map((c) => (
-              <div key={c.id} className="corp-footer__person">
-                <a href={c.telHref} className="corp-footer__phone">
-                  <Phone size={14} strokeWidth={2.2} aria-hidden="true" />
-                  <span>
-                    {c.name} – {c.phoneDisplay}
-                  </span>
-                </a>
-                <span className="corp-footer__gpay">
-                  GPay: {c.gpayDisplay}
-                </span>
-              </div>
-            ))}
-          </div>
+          <h3 className="corp-footer__heading">Plant Address</h3>
 
-          <address className="corp-footer__address">
+          <address className="corp-footer__address corp-footer__address--top">
             <MapPin
               size={16}
               strokeWidth={2.2}
@@ -137,6 +140,24 @@ export default function Footer({ onNavigate }) {
             <span>Google Maps Directions</span>
             <ExternalLink size={13} strokeWidth={2.2} aria-hidden="true" />
           </a>
+
+          <div className="corp-footer__contact-cta">
+            <a
+              href="/contact"
+              className="corp-btn corp-btn--gold corp-btn--sm"
+              onClick={(e) =>
+                handleNav(e, {
+                  id: 'contact',
+                  type: 'route',
+                  target: '/contact',
+                  path: '/contact',
+                })
+              }
+            >
+              <span>Contact Us</span>
+              <ArrowRight size={14} strokeWidth={2.3} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
 

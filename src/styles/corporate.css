@@ -735,12 +735,178 @@
 }
 
 /* --------------------------------------------------------------------------
-   PRODUCTS SECTION (2 FLAGSHIP CARDS)
+   PRODUCTS SECTION (OUR COMPLETE WEAVING MACHINERY: 5 TRADITIONAL + 2 SPECIALIZED)
    -------------------------------------------------------------------------- */
 .corp-products {
   background: var(--surface-cream);
 }
 
+.corp-catalog-group {
+  margin-top: 8px;
+}
+
+.corp-catalog-group--specialized {
+  margin-top: clamp(44px, 6vw, 64px);
+  padding-top: clamp(36px, 5vw, 52px);
+  border-top: 1px solid var(--border-warm);
+}
+
+.corp-catalog-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 24px;
+}
+
+.corp-catalog-group__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--ind-green);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.corp-catalog-group__tag--navy {
+  background: var(--navy-deep);
+  color: var(--gold-bright);
+}
+
+.corp-catalog-group__title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 700;
+  color: var(--navy-deep);
+  line-height: 1.2;
+}
+
+/* 5 Traditional Loom Configurations Grid */
+.corp-traditional-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 640px) {
+  .corp-traditional-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .corp-traditional-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.corp-loom-card {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.corp-loom-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(17, 124, 56, 0.45);
+}
+
+.corp-loom-card__media {
+  position: relative;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 18px 16px;
+  aspect-ratio: 800 / 608;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.corp-loom-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Honest Temporary Placeholder for Models Awaiting Dedicated Photographs */
+.corp-loom-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed #c8d3e3;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(22, 71, 133, 0.04) 0%, transparent 70%),
+    linear-gradient(180deg, #fafbfe 0%, #f3f6fa 100%);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 9px;
+}
+
+.corp-loom-placeholder__logo {
+  width: 44px;
+  height: 44px;
+  opacity: 0.38;
+  filter: saturate(0.75);
+}
+
+.corp-loom-placeholder__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #e9eff8;
+  color: var(--corp-blue);
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.corp-loom-placeholder__note {
+  max-width: 240px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.corp-loom-card__body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.corp-loom-card__title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  line-height: 1.25;
+}
+
+.corp-loom-card__actions {
+  margin-top: auto;
+}
+
+/* 2 Specialized Machinery Cards Grid */
 .corp-products__grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1058,6 +1224,9 @@
 
 .corp-about__actions {
   margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .corp-about__figure {
@@ -1141,6 +1310,58 @@
   font-size: 14px;
   line-height: 1.6;
   color: var(--text-secondary);
+}
+
+/* Dedicated Contact Page Hero (/contact) */
+.contact-page-hero {
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 85% 30%,
+      rgba(17, 124, 56, 0.28) 0%,
+      rgba(9, 27, 54, 0) 68%
+    ),
+    linear-gradient(135deg, #07162e 0%, #0e2a54 55%, #143f76 100%);
+  color: #ffffff;
+  padding: clamp(34px, 5vw, 56px) 0 clamp(38px, 5.5vw, 60px);
+  border-bottom: 4px solid var(--ind-green);
+}
+
+.contact-page-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 780px;
+}
+
+.contact-page-hero__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(235, 242, 250, 0.88);
+  transition: color 0.2s ease;
+}
+
+.contact-page-hero__back:hover {
+  color: var(--gold-bright);
+}
+
+.contact-page-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.contact-page-hero__sub {
+  margin-top: 12px;
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.65;
+  color: rgba(234, 242, 252, 0.9);
 }
 
 /* --------------------------------------------------------------------------
@@ -1583,6 +1804,14 @@
   color: var(--gold-bright);
   flex-shrink: 0;
   margin-top: 2px;
+}
+
+.corp-footer__address--top {
+  margin-top: 0;
+}
+
+.corp-footer__contact-cta {
+  margin-top: 16px;
 }
 
 .corp-footer__maps-link {

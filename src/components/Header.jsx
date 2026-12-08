@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
-import { COMPANY, CONTACTS, NAV_ITEMS } from '../data/companyData';
+import { Menu, X, ArrowRight } from 'lucide-react';
+import { COMPANY, NAV_ITEMS } from '../data/companyData';
 
 export default function Header({
   activeRoute,
@@ -101,15 +101,22 @@ export default function Header({
             </ul>
           </nav>
 
-          {/* Desktop Direct Call Action + Mobile Menu Trigger */}
+          {/* Desktop CTA Button + Mobile Menu Trigger */}
           <div className="corp-header__actions">
             <a
-              href={CONTACTS[0].telHref}
+              href="/contact"
               className="corp-header__call-pill"
-              aria-label={`Call ${CONTACTS[0].name} at ${CONTACTS[0].phoneDisplay}`}
+              onClick={(e) =>
+                handleItemClick(e, {
+                  id: 'contact',
+                  type: 'route',
+                  target: '/contact',
+                  path: '/contact',
+                })
+              }
             >
-              <Phone size={15} strokeWidth={2.2} aria-hidden="true" />
-              <span>{CONTACTS[0].phoneDisplay}</span>
+              <span>Enquire Now</span>
+              <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
             </a>
 
             <button
@@ -189,18 +196,9 @@ export default function Header({
           </nav>
 
           <div className="corp-drawer__footer">
-            {CONTACTS.map((c) => (
-              <a
-                key={c.id}
-                href={c.telHref}
-                className="corp-drawer__contact"
-              >
-                <Phone size={15} strokeWidth={2.2} aria-hidden="true" />
-                <span>
-                  {c.name} – {c.phoneDisplay}
-                </span>
-              </a>
-            ))}
+            <p className="corp-drawer__sub">
+              Sivathapuram, Salem District – 636307
+            </p>
             <p className="corp-drawer__gstin">GSTIN: {COMPANY.gstin}</p>
           </div>
         </aside>

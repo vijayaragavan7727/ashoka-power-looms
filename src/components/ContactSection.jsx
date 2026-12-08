@@ -12,7 +12,7 @@ import {
 import {
   COMPANY,
   CONTACTS,
-  PRODUCTS,
+  ALL_PRODUCTS,
   GOOGLE_MAPS_DIRECTIONS_URL,
   GOOGLE_MAPS_VIEW_URL,
 } from '../data/companyData';
@@ -85,7 +85,7 @@ export default function ContactSection({ preselectedProduct = '' }) {
       aria-labelledby="contact-heading"
     >
       <div className="corp-container">
-        <div className="corp-section-head reveal">
+        <div className="corp-section-head">
           <span className="corp-eyebrow">Contact Us</span>
           <h2 id="contact-heading" className="corp-section-title">
             Connect with <span className="text-green">{COMPANY.displayName}</span>
@@ -98,7 +98,7 @@ export default function ContactSection({ preselectedProduct = '' }) {
 
         <div className="corp-contact__grid">
           {/* LEFT COLUMN: Verified Business Contact Details, WhatsApp, Call, GPay, Address & Maps */}
-          <div className="corp-contact__details reveal">
+          <div className="corp-contact__details">
             {/* Contact Persons */}
             <div className="corp-contact__people">
               {CONTACTS.map((person) => (
@@ -193,7 +193,7 @@ export default function ContactSection({ preselectedProduct = '' }) {
           </div>
 
           {/* RIGHT COLUMN: Validated Contact Enquiry Form */}
-          <div className="corp-contact__form-card reveal">
+          <div className="corp-contact__form-card">
             <h3 className="corp-form__title">Machine &amp; Business Enquiry</h3>
             <p className="corp-form__subtitle">
               Fill in your details below to prepare a structured machinery
@@ -273,9 +273,10 @@ export default function ContactSection({ preselectedProduct = '' }) {
                       setForm((s) => ({ ...s, product: e.target.value }))
                     }
                   >
-                    {PRODUCTS.map((p) => (
+                    {ALL_PRODUCTS.map((p) => (
                       <option key={p.id} value={p.name}>
-                        {p.name} ({p.specValue})
+                        {p.code} – {p.name}
+                        {p.specValue ? ` (${p.specValue})` : ''}
                       </option>
                     ))}
                     <option value="Complete Weaving Setup / General Enquiry">
