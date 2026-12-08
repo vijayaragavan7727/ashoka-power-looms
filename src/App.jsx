@@ -1,213 +1,184 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import Header from './components/Header';
+import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import LoomModels from './pages/LoomModels';
-import ManufacturingFocus from './pages/ManufacturingFocus';
-import Contact from './pages/Contact';
-import NavigationDrawer from './components/NavigationDrawer';
-import ScreenLayout from './components/ScreenLayout';
-import { getRouteIndex } from './routes/routes';
-import { LOOM_MODELS } from './data/loomModels';
 
-function parseLocation(pathname) {
-  if (pathname === '/about' || pathname === '/about-us') {
-    return { route: '/about-us', modelId: null };
+const CareerPage = lazy(() => import('./pages/CareerPage'));
+
+function parseRoute(pathname, hash) {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/career' || clean === '/careers') {
+    return { route: '/career', section: null };
   }
-  if (pathname === '/loom-models' || pathname === '/loom-models/') {
-    return { route: '/loom-models', modelId: null };
+  if (clean === '/contact' || clean === '/contact-us') {
+    return { route: '/', section: 'contact' };
   }
-  if (pathname.startsWith('/loom-models/')) {
-    const slug = pathname.slice('/loom-models/'.length).replace(/\/+$/, '');
-    const match = LOOM_MODELS.find((m) => m.id === slug);
-    return { route: '/loom-models', modelId: match ? match.id : null };
+  if (clean === '/about' || clean === '/about-us') {
+    return { route: '/', section: 'about' };
   }
-  if (
-    pathname === '/manufacturing-focus' ||
-    pathname === '/manufacturing-focus/'
-  ) {
-    return { route: '/manufacturing-focus', modelId: null };
+  if (clean === '/products' || clean === '/loom-models') {
+    return { route: '/', section: 'products' };
   }
-  if (
-    pathname === '/contact' ||
-    pathname === '/contact-us' ||
-    pathname === '/contact-us/'
-  ) {
-    return { route: '/contact-us', modelId: null };
+  if (clean === '/manufacturing' || clean === '/manufacturing-focus') {
+    return { route: '/', section: 'manufacturing' };
   }
-  return { route: '/', modelId: null };
+  const hashId = hash ? hash.replace(/^#/, '') : null;
+  return { route: '/', section: hashId || null };
 }
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [locationState, setLocationState] = useState(() =>
-    parseLocation(window.location.pathname)
+  const [navState, setNavState] = useState(() =>
+    parseRoute(window.location.pathname, window.location.hash)
   );
-  const [transitionDir, setTransitionDir] = useState('none');
-  const [routeNotice, setRouteNotice] = useState('');
+  const [activeSection, setActiveSection] = useState('home');
+  const [preselectedProduct, setPreselectedProduct] = useState('');
 
-  const { route: activeRoute, modelId: activeModelId } = locationState;
+  const { route: activeRoute, section: pendingSection } = navState;
 
   useEffect(() => {
-    const handlePopState = () => {
-      const next = parseLocation(window.location.pathname);
-      setTransitionDir('none');
-      setLocationState(next);
-      setMenuOpen(false);
+    const onPopState = () => {
+      setNavState(parseRoute(window.location.pathname, window.location.hash));
     };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  // Update SEO document title per route
   useEffect(() => {
-    if (activeRoute === '/about-us') {
-      document.title = 'About Us — Ashoka Power Looms';
-    } else if (activeRoute === '/loom-models') {
-      const selected = LOOM_MODELS.find((m) => m.id === activeModelId);
-      document.title = selected
-        ? `${selected.name} — Our Loom Models — Ashoka Power Looms`
-        : 'Our Loom Models — Ashoka Power Looms';
-    } else if (activeRoute === '/manufacturing-focus') {
-      document.title = 'Our Manufacturing Focus — Ashoka Power Looms';
-    } else if (activeRoute === '/contact-us') {
-      document.title = 'Contact Us — Ashoka Power Looms';
+    if (activeRoute === '/career') {
+      document.title = 'Career — Join Ashoka Power Looms | Salem, Tamil Nadu';
     } else {
-      document.title = 'Ashoka Power Looms — Manufacturers of Quality Power Looms';
+      document.title =
+        'Ashoka Power Looms — Manufacturers of Quality Power Looms | Salem, Tamil Nadu';
     }
-  }, [activeRoute, activeModelId]);
+  }, [activeRoute]);
 
+  // Handle scrolling to anchor section or top on route change
   useEffect(() => {
-    if (!routeNotice) return undefined;
-    const timer = window.setTimeout(() => setRouteNotice(''), 3200);
-    return () => window.clearTimeout(timer);
-  }, [routeNotice]);
-
-  const navigateTo = useCallback((targetPath, explicitDirection) => {
-    const next = parseLocation(targetPath);
-    const canonicalPath =
-      next.route === '/loom-models' && next.modelId
-        ? `/loom-models/${next.modelId}`
-        : next.route;
-
-    setMenuOpen(false);
-    setLocationState((prev) => {
-      if (explicitDirection) {
-        setTransitionDir(explicitDirection);
-      } else if (prev.route !== next.route) {
-        const prevIdx = getRouteIndex(prev.route);
-        const nextIdx = getRouteIndex(next.route);
-        setTransitionDir(nextIdx > prevIdx ? 'next' : 'prev');
-      } else {
-        setTransitionDir('none');
-      }
-      return next;
-    });
-
-    if (window.location.pathname !== canonicalPath) {
-      window.history.pushState({}, '', canonicalPath);
+    if (activeRoute === '/career') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return undefined;
     }
-  }, []);
 
-  const handleOpenMenu = useCallback(() => {
-    setMenuOpen((prev) => !prev);
-  }, []);
+    if (pendingSection) {
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(pendingSection);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setActiveSection(
+            pendingSection === 'rapier-looms' ||
+              pendingSection === 'electronic-jacquard'
+              ? 'products'
+              : pendingSection
+          );
+        }
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
 
-  const handleCloseMenu = useCallback(() => {
-    setMenuOpen(false);
-  }, []);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setActiveSection('home');
+    return undefined;
+  }, [activeRoute, pendingSection]);
 
-  const handleBrandClick = useCallback(() => {
-    navigateTo('/');
-  }, [navigateTo]);
+  // Active section scroll spy on Home
+  useEffect(() => {
+    if (activeRoute !== '/') return undefined;
+    const sectionIds = ['home', 'products', 'manufacturing', 'about', 'contact'];
 
-  const handleSelectRoute = useCallback(
-    (route) => {
-      setMenuOpen(false);
-      if (route.status === 'active') {
-        navigateTo(route.path);
+    const onScroll = () => {
+      const offset = window.scrollY + 140;
+      let current = 'home';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= offset) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [activeRoute]);
+
+  const handleNavigate = useCallback(
+    (item) => {
+      if (item.type === 'route') {
+        if (window.location.pathname !== item.target) {
+          window.history.pushState({}, '', item.target);
+        }
+        setNavState({ route: item.target, section: null });
         return;
       }
-      setRouteNotice(`${route.label} page will be available in upcoming stages.`);
+
+      const targetSection = item.target || 'home';
+      const nextUrl = targetSection === 'home' ? '/' : `/#${targetSection}`;
+      if (window.location.pathname + window.location.hash !== nextUrl) {
+        window.history.pushState({}, '', nextUrl);
+      }
+
+      if (activeRoute !== '/') {
+        setNavState({ route: '/', section: targetSection });
+      } else {
+        const el = document.getElementById(targetSection);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        setActiveSection(
+          targetSection === 'rapier-looms' ||
+            targetSection === 'electronic-jacquard'
+            ? 'products'
+            : targetSection
+        );
+      }
     },
-    [navigateTo]
+    [activeRoute]
   );
 
-  const handleSelectLoomModel = useCallback(
-    (modelId) => {
-      navigateTo(modelId ? `/loom-models/${modelId}` : '/loom-models', 'none');
+  const handleProductEnquiry = useCallback(
+    (productName) => {
+      setPreselectedProduct(productName);
+      handleNavigate({ type: 'section', target: 'contact' });
     },
-    [navigateTo]
+    [handleNavigate]
   );
-
-  const handleContactAction = useCallback(() => {
-    navigateTo('/contact-us', 'next');
-  }, [navigateTo]);
-
-  const handleEmailPendingClick = useCallback(() => {
-    setRouteNotice('Official email address is pending owner confirmation.');
-  }, []);
-
-  const isOverlayActive = menuOpen || Boolean(activeModelId);
 
   return (
-    <div className="app-shell">
-      <ScreenLayout
-        activeRoute={activeRoute}
-        transitionDir={transitionDir}
-        disableSwipe={isOverlayActive}
-        onNavigate={navigateTo}
-        onEmailPendingClick={handleEmailPendingClick}
-      >
-        {activeRoute === '/about-us' ? (
-          <AboutPage
-            onMenuOpen={handleOpenMenu}
-            menuOpen={menuOpen}
-            onBrandClick={handleBrandClick}
-            onNavigateHome={() => navigateTo('/', 'prev')}
-          />
-        ) : activeRoute === '/loom-models' ? (
-          <LoomModels
-            onMenuOpen={handleOpenMenu}
-            menuOpen={menuOpen}
-            onBrandClick={handleBrandClick}
-            onNavigateHome={() => navigateTo('/', 'prev')}
-            selectedModelId={activeModelId}
-            onSelectModel={handleSelectLoomModel}
-          />
-        ) : activeRoute === '/manufacturing-focus' ? (
-          <ManufacturingFocus
-            onMenuOpen={handleOpenMenu}
-            menuOpen={menuOpen}
-            onBrandClick={handleBrandClick}
-            onContactClick={handleContactAction}
-          />
-        ) : activeRoute === '/contact-us' ? (
-          <Contact
-            onMenuOpen={handleOpenMenu}
-            menuOpen={menuOpen}
-            onBrandClick={handleBrandClick}
-            onNavigateHome={() => navigateTo('/', 'prev')}
-          />
-        ) : (
-          <HomePage
-            onMenuOpen={handleOpenMenu}
-            menuOpen={menuOpen}
-            onBrandClick={handleBrandClick}
-          />
-        )}
-      </ScreenLayout>
+    <div className="corp-app">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-      <NavigationDrawer
-        isOpen={menuOpen}
+      <Header
         activeRoute={activeRoute}
-        onSelectRoute={handleSelectRoute}
-        onClose={handleCloseMenu}
+        activeSection={activeSection}
+        onNavigate={handleNavigate}
       />
 
-      {routeNotice && (
-        <div className="route-toast" role="status" aria-live="polite">
-          {routeNotice}
-        </div>
-      )}
+      <main id="main-content" className="corp-main">
+        {activeRoute === '/career' ? (
+          <Suspense
+            fallback={
+              <div className="corp-route-loading" role="status">
+                Loading Career Page…
+              </div>
+            }
+          >
+            <CareerPage onNavigate={handleNavigate} />
+          </Suspense>
+        ) : (
+          <HomePage
+            preselectedProduct={preselectedProduct}
+            onProductEnquiry={handleProductEnquiry}
+            onNavigate={handleNavigate}
+          />
+        )}
+      </main>
+
+      <Footer onNavigate={handleNavigate} />
     </div>
   );
 }

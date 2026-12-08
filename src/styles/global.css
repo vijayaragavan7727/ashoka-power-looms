@@ -1,19 +1,50 @@
+/* ==========================================================================
+   ASHOKA POWER LOOMS — CORPORATE DESIGN SYSTEM (VERSION 2)
+   Natural Scrolling Architecture • Deep Navy, Corporate Blue, Industrial Green,
+   Warm Cream, White & Yellow/Gold Accents
+   ========================================================================== */
+
 :root {
-  --navy-outer-top: #071222;
-  --navy-outer-mid: #142c47;
-  --navy-outer-bot: #0c1c2e;
-  --navy-frame-bg: #020814;
-  --navy-drawer: #071326;
-  --navy-drawer-elevated: #0d1f3c;
-  --border-silver: rgba(186, 204, 224, 0.56);
-  --text-white: #ffffff;
-  --text-soft: #eef3f9;
-  --gold-light: #ffe484;
-  --gold-main: #f0bc37;
-  --gold-deep: #c9921d;
-  --font-serif-display: 'Playfair Display', 'Libre Baskerville', Georgia, 'Times New Roman', serif;
-  --font-serif-body: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  /* Primary Brand Palette */
+  --navy-deep: #091b36;
+  --navy-dark: #0f294d;
+  --corp-blue: #164785;
+  --corp-blue-light: #2061b0;
+  --ind-green: #117c38;
+  --ind-green-dark: #0b5d29;
+  --ind-green-soft: #e8f5ec;
+
+  /* Secondary & Surface Palette */
+  --surface-white: #ffffff;
+  --surface-cream: #f8f6f0;
+  --surface-cream-deep: #f0ece1;
+  --border-subtle: #dde4ee;
+  --border-warm: #e4dccb;
+
+  /* Yellow / Gold Accents */
+  --gold-bright: #f7db3a;
+  --gold-main: #eab925;
+  --gold-deep: #c79514;
+
+  /* Text Hierarchy */
+  --text-primary: #0d1f3a;
+  --text-secondary: #394d6b;
+  --text-muted: #5a6d89;
+  --text-on-dark: #ffffff;
+  --text-on-dark-soft: rgba(236, 242, 250, 0.88);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 4px 16px rgba(9, 27, 54, 0.06);
+  --shadow-md: 0 12px 32px rgba(9, 27, 54, 0.1);
+  --shadow-lg: 0 20px 50px rgba(9, 27, 54, 0.16);
 }
 
 *,
@@ -25,40 +56,22 @@
 }
 
 html {
-  width: 100%;
-  height: 100%;
-  height: 100svh;
-  height: 100dvh;
-  background-color: var(--navy-outer-top);
-  color: var(--text-white);
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background-color: var(--surface-white);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow: hidden;
-  overscroll-behavior: none;
+  overflow-x: hidden;
 }
 
 body {
-  width: 100%;
-  height: 100%;
-  height: 100svh;
-  height: 100dvh;
-  background: linear-gradient(
-    180deg,
-    #06101f 0%,
-    #142f4f 34%,
-    #1c3b5c 54%,
-    #152b40 78%,
-    #101f2d 100%
-  );
-  font-family: var(--font-sans);
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
-#root {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100vh;
+  background-color: var(--surface-white);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
 }
 
 img {
@@ -66,9 +79,15 @@ img {
   max-width: 100%;
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font: inherit;
   color: inherit;
+}
+
+button {
   background: none;
   border: none;
   cursor: pointer;
@@ -80,15 +99,75 @@ a {
 }
 
 button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--gold-main);
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2.5px solid var(--gold-main);
   outline-offset: 2px;
 }
 
-.app-shell {
+.corp-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.corp-main {
+  flex: 1 0 auto;
+}
+
+.corp-container {
   width: 100%;
-  height: 100%;
-  height: 100svh;
-  height: 100dvh;
-  overflow: hidden;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .corp-container {
+    padding: 0 32px;
+  }
+}
+
+/* Skip to main content link for keyboard accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 10px 18px;
+  background: var(--gold-bright);
+  color: var(--navy-deep);
+  font-weight: 700;
+  border-radius: 0 0 10px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Section Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

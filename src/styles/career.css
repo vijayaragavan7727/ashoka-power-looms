@@ -1,0 +1,359 @@
+/* ==========================================================================
+   ASHOKA POWER LOOMS — DEDICATED CAREER PAGE (/career)
+   ========================================================================== */
+
+.career-hero {
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 85% 30%,
+      rgba(17, 124, 56, 0.32) 0%,
+      rgba(9, 27, 54, 0) 68%
+    ),
+    linear-gradient(135deg, #07162e 0%, #0e2a54 55%, #143f76 100%);
+  color: #ffffff;
+  padding: clamp(34px, 5vw, 64px) 0 clamp(44px, 6vw, 72px);
+  border-bottom: 4px solid var(--ind-green);
+}
+
+.career-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 920px) {
+  .career-hero__grid {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 44px;
+  }
+}
+
+.career-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.career-hero__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(235, 242, 250, 0.88);
+  transition: color 0.2s ease;
+}
+
+.career-hero__back:hover {
+  color: var(--gold-bright);
+}
+
+.career-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.4vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.career-hero__title-gold {
+  color: var(--gold-bright);
+}
+
+.career-hero__subtitle {
+  margin-top: 14px;
+  max-width: 560px;
+  font-size: clamp(15px, 1.5vw, 17.5px);
+  line-height: 1.65;
+  color: rgba(234, 242, 252, 0.9);
+}
+
+.career-hero__figure {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid rgba(247, 219, 58, 0.45);
+  box-shadow: 0 20px 44px rgba(3, 12, 26, 0.5);
+  background: #061428;
+}
+
+.career-hero__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Working With Us & Opportunities */
+.career-overview {
+  background: var(--surface-cream);
+  padding-bottom: clamp(24px, 4vw, 40px);
+}
+
+.career-overview__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .career-overview__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.career-info-card {
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  box-shadow: var(--shadow-sm);
+}
+
+.career-info-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--ind-green-soft);
+  color: var(--ind-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.career-info-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 26px);
+  font-weight: 700;
+  color: var(--navy-deep);
+}
+
+.career-info-card p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* Application Form + Sidebar */
+.career-apply {
+  background: var(--surface-cream);
+  padding-top: 20px;
+}
+
+.career-apply__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .career-apply__grid {
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 32px;
+  }
+}
+
+.career-form-card {
+  padding: clamp(22px, 3.2vw, 36px);
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  box-shadow: var(--shadow-sm);
+}
+
+.career-form-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.8vw, 30px);
+  font-weight: 700;
+  color: var(--navy-deep);
+}
+
+.career-form-card__sub {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Resume Upload Dropzone */
+.career-upload {
+  position: relative;
+  border: 2px dashed #b9c8dc;
+  border-radius: var(--radius-md);
+  background: #f9fbfe;
+  padding: 18px 16px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.career-upload:hover {
+  border-color: var(--corp-blue);
+  background: #f2f7fd;
+}
+
+.career-upload.has-file {
+  border-style: solid;
+  border-color: var(--ind-green);
+  background: var(--ind-green-soft);
+}
+
+.career-upload.is-invalid {
+  border-color: #c52828;
+  background: #fff9f9;
+}
+
+.career-upload__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.career-upload__visual {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.career-upload__icon {
+  color: var(--corp-blue);
+  flex-shrink: 0;
+}
+
+.career-upload__icon--ok {
+  color: var(--ind-green);
+}
+
+.career-upload__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.career-upload__meta strong {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  color: var(--navy-deep);
+  word-break: break-word;
+}
+
+.career-upload__meta span {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Sidebar */
+.career-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.career-sidebar__card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.career-sidebar__card--privacy {
+  background: var(--navy-deep);
+  border-color: rgba(247, 219, 58, 0.3);
+  color: #e6f0fc;
+}
+
+.career-sidebar__title {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy-deep);
+}
+
+.career-sidebar__text {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.career-sidebar__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-sidebar__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-cream);
+  border: 1px solid var(--border-warm);
+  font-size: 14px;
+  color: var(--navy-deep);
+  transition: border-color 0.2s ease;
+}
+
+.career-sidebar__phone:hover {
+  border-color: var(--ind-green);
+}
+
+.career-sidebar__address {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.career-sidebar__address address {
+  font-style: normal;
+}
+
+.career-sidebar__privacy-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--gold-bright);
+}
+
+.career-sidebar__privacy-head h3 {
+  font-family: var(--font-heading);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.career-sidebar__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(232, 240, 250, 0.9);
+}
+
+.career-sidebar__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.career-sidebar__list svg {
+  color: var(--gold-bright);
+  flex-shrink: 0;
+  margin-top: 2px;
+}

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Ashoka Power Looms, Salem - 636307">
+  <defs>
+    <!-- Top circular text path centered vertically in the white ring (r=172..238, mid=205) -->
+    <path id="aplTopArc" d="M 59,256 A 197,197 0 1,1 453,256" />
+    <!-- Bottom circular text path centered vertically in the white ring -->
+    <path id="aplBottomArc" d="M 41,256 A 215,215 0 0,0 471,256" />
+    <!-- Clip path for inner medallion -->
+    <clipPath id="aplInnerClip">
+      <circle cx="256" cy="256" r="154" />
+    </clipPath>
+    <!-- Six-pointed decorative star matching original business card emblem -->
+    <polygon
+      id="aplStar"
+      points="0,-16 4.2,-5.8 14.5,-8.4 7.4,0 14.5,8.4 4.2,5.8 0,16 -4.2,5.8 -14.5,8.4 -7.4,0 -14.5,-8.4 -4.2,-5.8"
+      fill="#8c1c6e"
+    />
+  </defs>
+
+  <!-- Outer White Medallion + Crisp Industrial Green Border Ring -->
+  <circle cx="256" cy="256" r="245" fill="#ffffff" stroke="#11833a" stroke-width="14" />
+
+  <!-- Outer Ring Lettering: ASHOKA POWER LOOMS (Top) & SALEM – 636307 (Bottom) -->
+  <text
+    fill="#0c205c"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="33"
+    font-weight="700"
+    letter-spacing="2.4"
+  >
+    <textPath href="#aplTopArc" startOffset="50%" text-anchor="middle">
+      ASHOKA POWER LOOMS
+    </textPath>
+  </text>
+
+  <text
+    fill="#0c205c"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="31"
+    font-weight="700"
+    letter-spacing="4"
+  >
+    <textPath href="#aplBottomArc" startOffset="50%" text-anchor="middle">
+      SALEM &#8211; 636307
+    </textPath>
+  </text>
+
+  <!-- Left and Right Decorative 6-Pointed Stars -->
+  <use href="#aplStar" x="50" y="260" />
+  <use href="#aplStar" x="462" y="260" />
+
+  <!-- Inner Industrial Green Medallion Ring -->
+  <circle cx="256" cy="256" r="168" fill="#11833a" />
+
+  <!-- Central 4-Lobe Swirling Yellow & Green Pinwheel Emblem (Exact 4-Fold Symmetry) -->
+  <g clip-path="url(#aplInnerClip)">
+    <!-- Yellow luminous medallion base -->
+    <circle cx="256" cy="256" r="154" fill="#f7ea2e" />
+
+    <!-- 4 Symmetrical Green Pinwheel Arms sweeping cleanly from hub to outer rim,
+         carving 4 rounded swirling comma-lobes for A, R, L, S -->
+    <g fill="#11833a">
+      <!-- Arm separating Top (A) and Left (R) -->
+      <path d="M 256,256 C 224,224 202,188 214,142 C 224,106 254,96 290,98 L 290,80 C 230,78 186,102 174,154 C 166,192 184,230 226,262 Z" />
+      <!-- Arm separating Right (L) and Top (A) -->
+      <path d="M 256,256 C 224,224 202,188 214,142 C 224,106 254,96 290,98 L 290,80 C 230,78 186,102 174,154 C 166,192 184,230 226,262 Z" transform="rotate(90 256 256)" />
+      <!-- Arm separating Bottom (S) and Right (L) -->
+      <path d="M 256,256 C 224,224 202,188 214,142 C 224,106 254,96 290,98 L 290,80 C 230,78 186,102 174,154 C 166,192 184,230 226,262 Z" transform="rotate(180 256 256)" />
+      <!-- Arm separating Left (R) and Bottom (S) -->
+      <path d="M 256,256 C 224,224 202,188 214,142 C 224,106 254,96 290,98 L 290,80 C 230,78 186,102 174,154 C 166,192 184,230 226,262 Z" transform="rotate(270 256 256)" />
+    </g>
+
+    <!-- Central Green Hub -->
+    <circle cx="256" cy="256" r="46" fill="#11833a" />
+  </g>
+
+  <!-- Crisp Inner Green Medallion Rim -->
+  <circle cx="256" cy="256" r="161" fill="none" stroke="#11833a" stroke-width="14" />
+
+  <!-- Central Deep Navy 4-Pointed Concave Diamond Star -->
+  <path
+    d="M 256,214 Q 266,246 298,256 Q 266,266 256,298 Q 246,266 214,256 Q 246,246 256,214 Z"
+    fill="#0a1c5c"
+  />
+
+  <!-- Emblem Letters: A (Top), R (Left), L (Right), S (Bottom) -->
+  <g
+    fill="#0c1f5c"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="76"
+    font-weight="700"
+    text-anchor="middle"
+    dominant-baseline="central"
+  >
+    <text x="266" y="165">A</text>
+    <text x="165" y="246">R</text>
+    <text x="347" y="266">L</text>
+    <text x="246" y="347">S</text>
+  </g>
+</svg>
