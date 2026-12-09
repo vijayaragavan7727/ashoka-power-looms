@@ -1659,160 +1659,309 @@
 }
 
 /* --------------------------------------------------------------------------
-   CONTACT SECTION & FORMS
+   CONTACT SECTION (CENTRED 1000PX — TWO CONTACT CARDS + PLANT ADDRESS)
    -------------------------------------------------------------------------- */
 .corp-contact {
-  background: var(--surface-cream);
-  border-top: 1px solid var(--border-warm);
+  background: var(--cream-bg);
+  padding: clamp(44px, 6vw, 76px) 0 clamp(52px, 6.5vw, 84px);
 }
 
-.corp-contact__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-  align-items: start;
-}
-
-@media (min-width: 960px) {
-  .corp-contact__grid {
-    grid-template-columns: 0.98fr 1.02fr;
-    gap: 36px;
-  }
-}
-
-.corp-contact__details {
+.corp-contact__container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3vw, 32px);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: clamp(24px, 3.2vw, 34px);
+}
+
+.corp-contact__head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.corp-contact__sub {
+  margin-top: 10px;
+  font-size: clamp(15px, 1.4vw, 16.5px);
+  line-height: 1.65;
+  color: var(--text-secondary);
 }
 
 .corp-contact__people {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 24px;
+  align-items: stretch;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 720px) {
   .corp-contact__people {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
   }
 }
 
 .corp-person-card {
-  padding: 20px;
-  border-radius: var(--radius-md);
-  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfaf4 100%);
   border: 1px solid var(--border-warm);
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    0 14px 34px rgba(10, 30, 60, 0.08),
+    0 2px 8px rgba(10, 30, 60, 0.04);
   display: flex;
   flex-direction: column;
-  gap: 14px;
 }
 
-.corp-person-card__top {
+.corp-person-card__accent {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--navy-deep) 0%,
+    var(--ind-green) 55%,
+    var(--gold-bright) 100%
+  );
+}
+
+.corp-person-card__inner {
+  padding: clamp(24px, 3.2vw, 34px);
   display: flex;
   flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.corp-person-card__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e6e0d2;
+}
+
+.corp-person-card__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--navy-deep);
+  color: var(--gold-bright);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .corp-person-card__name {
-  font-family: var(--font-heading);
-  font-size: 17px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 30px);
   font-weight: 800;
+  line-height: 1.15;
   color: var(--navy-deep);
 }
 
-.corp-person-card__number {
-  display: inline-block;
-  margin-top: 2px;
-  font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--corp-blue);
-}
-
-.corp-person-card__gpay {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  align-self: flex-start;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #eef4fc;
-  color: var(--navy-dark);
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.corp-person-card__actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.corp-address-card {
-  padding: 24px;
-  border-radius: var(--radius-md);
-  background: #ffffff;
-  border: 1px solid var(--border-warm);
-  box-shadow: var(--shadow-sm);
+.corp-person-card__numbers {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
-.corp-address-card__head {
+.corp-person-card__phone-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 14px;
+  padding: 13px 16px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1.5px solid #e3ded1;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.corp-address-card__pin {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  flex-shrink: 0;
+.corp-person-card__phone-row:hover {
+  border-color: var(--ind-green);
+  background: #f4fbf6;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(17, 124, 56, 0.1);
+}
+
+.corp-person-card__phone-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
   background: var(--ind-green-soft);
   color: var(--ind-green);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
-.corp-address-card__title {
+.corp-person-card__phone-icon--secondary {
+  background: #eef4fc;
+  color: var(--corp-blue);
+}
+
+.corp-person-card__phone-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.corp-person-card__phone-label {
   font-family: var(--font-heading);
-  font-size: 16.5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.corp-person-card__phone-val {
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 1.8vw, 21px);
   font-weight: 800;
+  letter-spacing: 0.02em;
   color: var(--navy-deep);
 }
 
-.corp-address-card__lines {
-  margin-top: 6px;
-  font-style: normal;
+.corp-person-card__actions {
+  margin-top: auto;
+  padding-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.corp-person-card__actions .corp-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
   font-size: 14.5px;
-  line-height: 1.55;
+}
+
+/* Plant Address Card */
+.corp-address-card {
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfaf4 100%);
+  border: 1px solid var(--border-warm);
+  box-shadow:
+    0 14px 34px rgba(10, 30, 60, 0.08),
+    0 2px 8px rgba(10, 30, 60, 0.04);
+}
+
+.corp-address-card__accent {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--ind-green) 0%,
+    var(--gold-bright) 50%,
+    var(--navy-deep) 100%
+  );
+}
+
+.corp-address-card__inner {
+  padding: clamp(24px, 3.6vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.corp-address-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.corp-address-card__pin {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  background: var(--navy-deep);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.corp-address-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.corp-address-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 800;
+  color: var(--navy-deep);
+  line-height: 1.25;
+}
+
+.corp-address-card__lines {
+  margin-top: 10px;
+  font-style: normal;
+  font-size: clamp(15px, 1.35vw, 16.5px);
+  line-height: 1.65;
   color: var(--text-secondary);
   display: flex;
   flex-direction: column;
+}
+
+.corp-address-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid #e6e0d2;
 }
 
 .corp-address-card__gstin {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  align-self: flex-start;
-  padding: 7px 14px;
-  border-radius: 8px;
-  background: var(--surface-cream);
-  border: 1px solid var(--border-warm);
-  font-size: 13.5px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: #f4f1e8;
+  border: 1px solid #dfd8c4;
+  font-family: var(--font-heading);
+  font-size: 14.5px;
   color: var(--navy-deep);
+}
+
+.corp-address-card__gstin svg {
+  color: var(--ind-green);
+  flex-shrink: 0;
 }
 
 .corp-address-card__maps {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .corp-address-card__maps {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .corp-address-card__maps .corp-btn {
+    width: 100%;
+  }
 }
 
 /* Form Card & Inputs */

@@ -2,7 +2,7 @@ import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import ContactSection from '../components/ContactSection';
 
-export default function ContactPage({ preselectedProduct, onNavigate }) {
+export default function ContactPage({ onNavigate }) {
   return (
     <div className="contact-page">
       <section className="contact-page-hero" aria-labelledby="contact-page-title">
@@ -35,18 +35,18 @@ export default function ContactPage({ preselectedProduct, onNavigate }) {
 
           <h1 id="contact-page-title" className="contact-page-hero__title">
             Contact{' '}
-            <span className="career-hero__title-gold">Ashoka Power Looms</span>
+            <span className="corp-page-hero__gold">Ashoka Power Looms</span>
           </h1>
 
           <p className="contact-page-hero__sub">
-            Reach C. Selvam or C. Raja directly by phone or WhatsApp, view GPay
-            and GSTIN details, or get driving directions to our Sivathapuram,
-            Salem plant.
+            Reach C. Selvam or C. Raja directly by phone or WhatsApp, view our
+            GSTIN details, or get driving directions to our Sivathapuram, Salem
+            plant.
           </p>
         </div>
       </section>
 
-      <ContactSection preselectedProduct={preselectedProduct} />
+      <ContactSection />
     </div>
   );
 }
