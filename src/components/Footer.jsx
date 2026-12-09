@@ -8,7 +8,7 @@ import {
   GOOGLE_MAPS_DIRECTIONS_URL,
 } from '../data/companyData';
 
-export default function Footer({ activeRoute, onNavigate }) {
+export default function Footer({ activeSection, onNavigate }) {
   const handleNav = (event, item) => {
     event.preventDefault();
     onNavigate(item);
@@ -22,7 +22,7 @@ export default function Footer({ activeRoute, onNavigate }) {
         {/* Column 1: Brand Identity */}
         <div className="corp-footer__brand-col">
           <a
-            href="/"
+            href="#home"
             className="corp-footer__brand"
             onClick={(e) => handleNav(e, NAV_ITEMS[0])}
             aria-label="Ashoka Power Looms — Home"
@@ -54,7 +54,7 @@ export default function Footer({ activeRoute, onNavigate }) {
           <h3 className="corp-footer__heading">Navigation</h3>
           <ul className="corp-footer__list">
             {NAV_ITEMS.map((item) => {
-              const isActive = activeRoute === item.path;
+              const isActive = activeSection === item.target;
               return (
                 <li key={item.id}>
                   <a
@@ -62,7 +62,7 @@ export default function Footer({ activeRoute, onNavigate }) {
                     className={`corp-footer__link ${
                       isActive ? 'is-active' : ''
                     }`}
-                    aria-current={isActive ? 'page' : undefined}
+                    aria-current={isActive ? 'true' : undefined}
                     onClick={(e) => handleNav(e, item)}
                   >
                     {item.label}
@@ -80,14 +80,13 @@ export default function Footer({ activeRoute, onNavigate }) {
             {MACHINERY_PRODUCTS.map((product) => (
               <li key={product.id}>
                 <a
-                  href={`/products#${product.id}`}
+                  href={`#${product.id}`}
                   className="corp-footer__link"
                   onClick={(e) =>
                     handleNav(e, {
                       id: product.id,
-                      type: 'route',
-                      target: `/products#${product.id}`,
-                      path: `/products#${product.id}`,
+                      target: product.id,
+                      path: `#${product.id}`,
                     })
                   }
                 >
@@ -127,14 +126,13 @@ export default function Footer({ activeRoute, onNavigate }) {
 
           <div className="corp-footer__contact-cta">
             <a
-              href="/contact"
+              href="#contact"
               className="corp-btn corp-btn--gold corp-btn--sm"
               onClick={(e) =>
                 handleNav(e, {
                   id: 'contact',
-                  type: 'route',
-                  target: '/contact',
-                  path: '/contact',
+                  target: 'contact',
+                  path: '#contact',
                 })
               }
             >

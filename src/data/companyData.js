@@ -157,37 +157,9 @@ export const ALL_PRODUCTS = MACHINERY_PRODUCTS;
 export const PRODUCTS = MACHINERY_PRODUCTS;
 
 export const NAV_ITEMS = [
-  { id: 'home', code: '01', label: 'Home', type: 'route', target: '/', path: '/' },
-  {
-    id: 'products',
-    code: '02',
-    label: 'Products',
-    type: 'route',
-    target: '/products',
-    path: '/products',
-  },
-  {
-    id: 'about',
-    code: '03',
-    label: 'About Us',
-    type: 'route',
-    target: '/about',
-    path: '/about',
-  },
-  {
-    id: 'career',
-    code: '04',
-    label: 'Career',
-    type: 'route',
-    target: '/career',
-    path: '/career',
-  },
-  {
-    id: 'contact',
-    code: '05',
-    label: 'Contact Us',
-    type: 'route',
-    target: '/contact',
-    path: '/contact',
-  },
+  { id: 'home', label: 'Home', target: 'home', path: '#home' },
+  { id: 'products', label: 'Products', target: 'products', path: '#products' },
+  { id: 'about', label: 'About Us', target: 'about', path: '#about' },
+  { id: 'career', label: 'Career', target: 'career', path: '#career' },
+  { id: 'contact', label: 'Contact Us', target: 'contact', path: '#contact' },
 ];

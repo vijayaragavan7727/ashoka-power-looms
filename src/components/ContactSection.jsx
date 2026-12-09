@@ -17,7 +17,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="corp-section corp-contact"
+      className="corp-section corp-contact scroll-section scroll-section--full"
       aria-labelledby="contact-heading"
     >
       <div className="corp-contact__container">

@@ -5,16 +5,33 @@
 
 .career-direct {
   background: var(--cream-bg);
-  min-height: clamp(440px, 56vh, 620px);
-  padding: clamp(44px, 7vw, 84px) 0;
+  border-top: 1px solid var(--border-warm);
+  padding: clamp(52px, 7vw, 88px) 0;
   display: flex;
   align-items: center;
 }
 
 .career-direct__wrap {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: clamp(24px, 3.2vw, 36px);
+}
+
+.career-direct__head {
+  text-align: center;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.career-direct__sub {
+  margin-top: 10px;
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.65;
+  color: var(--text-secondary);
 }
 
 .career-contact-card {

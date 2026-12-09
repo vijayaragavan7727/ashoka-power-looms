@@ -3,7 +3,7 @@ import { Menu, X, ArrowRight } from 'lucide-react';
 import { COMPANY, NAV_ITEMS } from '../data/companyData';
 import CompanyLogo from './CompanyLogo';
 
-export default function Header({ activeRoute, onNavigate }) {
+export default function Header({ activeSection, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const closeBtnRef = useRef(null);
@@ -40,7 +40,7 @@ export default function Header({ activeRoute, onNavigate }) {
     onNavigate(item);
   };
 
-  const isItemActive = (item) => activeRoute === item.path;
+  const isItemActive = (item) => activeSection === item.target;
 
   return (
     <>
@@ -51,7 +51,7 @@ export default function Header({ activeRoute, onNavigate }) {
         <div className="corp-container corp-header__inner">
           {/* Brand: Official Circular Logo + Name + Tagline */}
           <a
-            href="/"
+            href="#home"
             className="corp-header__brand"
             onClick={(e) => handleItemClick(e, NAV_ITEMS[0])}
             aria-label="Ashoka Power Looms — Home"
@@ -87,14 +87,13 @@ export default function Header({ activeRoute, onNavigate }) {
           {/* Desktop CTA Button + Mobile Menu Trigger */}
           <div className="corp-header__actions">
             <a
-              href="/contact"
+              href="#contact"
               className="corp-header__call-pill"
               onClick={(e) =>
                 handleItemClick(e, {
                   id: 'contact',
-                  type: 'route',
-                  target: '/contact',
-                  path: '/contact',
+                  target: 'contact',
+                  path: '#contact',
                 })
               }
             >

@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
 const SHUTTLE_MODELS = [
   {
@@ -45,71 +45,27 @@ const SHUTTLE_IMAGES = [
   },
 ];
 
-export default function ProductsPage({ onProductEnquiry, onNavigate }) {
-  useEffect(() => {
-    const hash = window.location.hash.replace(/^#/, '');
-    if (!hash) return undefined;
-    const timer = window.setTimeout(() => {
-      const target = document.getElementById(hash);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 80);
-    return () => window.clearTimeout(timer);
-  }, []);
-
+export default function ProductsPage({ onProductEnquiry }) {
   return (
-    <div className="products-page">
-      {/* Page Header with Breadcrumb */}
-      <section className="corp-page-hero" aria-labelledby="products-heading">
-        <div className="prod-container corp-page-hero__inner">
-          <nav className="corp-breadcrumb" aria-label="Breadcrumb">
-            <a
-              href="/"
-              className="corp-breadcrumb__link"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate({ type: 'route', target: '/', path: '/' });
-              }}
-            >
-              Home
-            </a>
-            <ChevronRight
-              size={14}
-              strokeWidth={2.2}
-              className="corp-breadcrumb__sep"
-              aria-hidden="true"
-            />
-            <span className="corp-breadcrumb__current" aria-current="page">
-              Products
-            </span>
-          </nav>
-
-          <span className="corp-eyebrow corp-eyebrow--gold">
-            Product Catalogue — Page 02 of 05
-          </span>
-
-          <h1 id="products-heading" className="corp-page-hero__title">
-            OUR <span className="corp-page-hero__gold">WEAVING MACHINERY</span>
-          </h1>
-
-          <p className="corp-page-hero__sub">
+    <section
+      id="products"
+      className="prod-showcase scroll-section"
+      aria-labelledby="products-heading"
+    >
+      <div className="prod-container">
+        <div className="prod-showcase__head">
+          <span className="corp-eyebrow">Product Catalogue</span>
+          <h2 id="products-heading" className="corp-section-title">
+            OUR <span className="text-green">WEAVING MACHINERY</span>
+          </h2>
+          <p className="prod-showcase__sub">
             Precision-engineered looms, manufactured 100% in-house under one
             roof.
           </p>
         </div>
-      </section>
 
-      {/* Three Widescreen Horizontal Industrial Product Sections */}
-      <section
-        id="products"
-        className="prod-showcase"
-        aria-label="Ashoka Power Looms Machinery Catalogue"
-      >
-        <div className="prod-container prod-showcase__stack">
-          {/* ================================================================
-              PRODUCT 01 — SHUTTLE LOOMS (Two vertically stacked photos LEFT)
-              ================================================================ */}
+        <div className="prod-showcase__stack">
+          {/* PRODUCT 01 — SHUTTLE LOOMS */}
           <article
             id="shuttle-loom"
             className="prod-row"
@@ -127,7 +83,6 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
                       height={img.height}
                       className="prod-row__img"
                       loading={index === 0 ? 'eager' : 'lazy'}
-                      fetchPriority={index === 0 ? 'high' : undefined}
                       decoding="async"
                     />
                   </picture>
@@ -138,13 +93,13 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
             <div className="prod-row__info">
               <div className="prod-row__header">
                 <span className="prod-row__code">Product 01</span>
-                <h2 id="shuttle-looms-title" className="prod-row__title">
+                <h3 id="shuttle-looms-title" className="prod-row__title">
                   SHUTTLE LOOMS
-                </h2>
+                </h3>
               </div>
 
               <div className="prod-row__block">
-                <h3 className="prod-row__subheading">Available Models:</h3>
+                <h4 className="prod-row__subheading">Available Models:</h4>
                 <ol className="prod-models-list">
                   {SHUTTLE_MODELS.map((model) => (
                     <li key={model.number} className="prod-models-list__item">
@@ -155,7 +110,7 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
                         {model.number}
                       </span>
                       <div className="prod-models-list__content">
-                        <h4 className="prod-models-list__name">{model.name}</h4>
+                        <h5 className="prod-models-list__name">{model.name}</h5>
                         <p className="prod-models-list__desc">
                           {model.description}
                         </p>
@@ -166,9 +121,9 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
               </div>
 
               <div className="prod-row__addons">
-                <h3 className="prod-row__subheading">
+                <h4 className="prod-row__subheading">
                   Advanced Add-on Systems (Customizable):
-                </h3>
+                </h4>
                 <ul className="prod-addons-list">
                   {SHUTTLE_ADDONS.map((addon) => (
                     <li key={addon} className="prod-addons-list__item">
@@ -188,7 +143,7 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
                 <button
                   type="button"
                   className="corp-btn corp-btn--primary"
-                  onClick={() => onProductEnquiry('Shuttle Loom')}
+                  onClick={() => onProductEnquiry('Shuttle Looms')}
                 >
                   <span>Enquire About Shuttle Looms</span>
                   <ArrowRight size={16} strokeWidth={2.3} aria-hidden="true" />
@@ -197,9 +152,7 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
             </div>
           </article>
 
-          {/* ================================================================
-              PRODUCT 02 — RAPIER LOOMS (Single photo LEFT, Description RIGHT)
-              ================================================================ */}
+          {/* PRODUCT 02 — RAPIER LOOMS */}
           <article
             id="rapier-looms"
             className="prod-row"
@@ -228,9 +181,9 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
             <div className="prod-row__info">
               <div className="prod-row__header">
                 <span className="prod-row__code">Product 02</span>
-                <h2 id="rapier-looms-title" className="prod-row__title">
+                <h3 id="rapier-looms-title" className="prod-row__title">
                   RAPIER LOOMS
-                </h2>
+                </h3>
               </div>
 
               <div className="prod-row__spec-band">
@@ -266,9 +219,7 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
             </div>
           </article>
 
-          {/* ================================================================
-              PRODUCT 03 — ELECTRONIC JACQUARD (Photo LEFT, Description RIGHT)
-              ================================================================ */}
+          {/* PRODUCT 03 — ELECTRONIC JACQUARD */}
           <article
             id="electronic-jacquard"
             className="prod-row"
@@ -297,9 +248,9 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
             <div className="prod-row__info">
               <div className="prod-row__header">
                 <span className="prod-row__code">Product 03</span>
-                <h2 id="electronic-jacquard-title" className="prod-row__title">
+                <h3 id="electronic-jacquard-title" className="prod-row__title">
                   ELECTRONIC JACQUARD
-                </h2>
+                </h3>
               </div>
 
               <div className="prod-row__spec-band">
@@ -333,7 +284,7 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
             </div>
           </article>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
