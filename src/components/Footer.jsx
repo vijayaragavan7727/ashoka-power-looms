@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, ExternalLink, ArrowRight } from 'lucide-react';
+import CompanyLogo from './CompanyLogo';
 import {
   COMPANY,
   SPECIALIZED_PRODUCTS,
@@ -26,14 +27,10 @@ export default function Footer({ onNavigate }) {
             onClick={(e) => handleNav(e, NAV_ITEMS[0])}
             aria-label="Ashoka Power Looms — Home"
           >
-            <img
-              src={COMPANY.logoSvg}
-              alt="Ashoka Power Looms circular logo"
-              width={72}
-              height={72}
+            <CompanyLogo
+              variant="footer"
               className="corp-footer__logo"
-              loading="lazy"
-              decoding="async"
+              eager={false}
             />
             <div>
               <h2 className="corp-footer__name">{COMPANY.name}</h2>

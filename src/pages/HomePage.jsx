@@ -13,6 +13,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { COMPANY, MACHINERY_PRODUCTS } from '../data/companyData';
+import CompanyLogo from '../components/CompanyLogo';
 
 const MANUFACTURING_STEPS = [
   {
@@ -261,9 +262,12 @@ export default function HomePage({ onProductEnquiry, onNavigate }) {
       >
         <div className="corp-container corp-hero__grid">
           <div className="corp-hero__copy">
-            <div className="corp-hero__badge">
-              <span className="corp-hero__badge-dot" aria-hidden="true" />
-              <span>Sivathapuram, Salem District, Tamil Nadu</span>
+            <div className="corp-hero__brand-row">
+              <CompanyLogo variant="hero" className="corp-hero__emblem" eager />
+              <div className="corp-hero__badge">
+                <span className="corp-hero__badge-dot" aria-hidden="true" />
+                <span>Sivathapuram, Salem District, Tamil Nadu</span>
+              </div>
             </div>
 
             <h1 className="corp-hero__title">

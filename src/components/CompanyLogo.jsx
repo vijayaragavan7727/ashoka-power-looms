@@ -1,30 +1,32 @@
 import React from 'react';
 
-const LOGO_SRC = '/images/ashoka-power-looms-full-logo.png';
+export const OFFICIAL_LOGO_SRC = '/images/ashoka-official-logo.png';
 
 /**
- * Mandatory Ashoka Power Looms circular emblem.
- * Preserves original aspect ratio, colors, and full circular integrity
- * across header, hero, and footer placements.
+ * Single reusable official Ashoka Power Looms circular logo component.
+ * Uses the exact supplied official emblem across Header, Hero, Drawer, and Footer
+ * with preserved aspect ratio, circular framing, and object-fit: contain.
  */
 export default function CompanyLogo({
-  variant = 'hero',
+  variant = 'header',
   className = '',
   eager = true,
+  decorative = false,
 }) {
-  const altText = 'Ashoka Power Looms Salem 636307 Official Emblem';
-
   return (
     <span
       className={`company-logo company-logo--${variant} ${className}`.trim()}
     >
       <img
-        src={LOGO_SRC}
-        alt={altText}
+        src={OFFICIAL_LOGO_SRC}
+        alt={decorative ? '' : 'Ashoka Power Looms Official Logo'}
+        width={222}
+        height={222}
         className="company-logo__img"
         loading={eager ? 'eager' : 'lazy'}
-        decoding="sync"
+        decoding="async"
         fetchPriority={eager ? 'high' : 'auto'}
+        aria-hidden={decorative ? 'true' : undefined}
         draggable={false}
       />
     </span>

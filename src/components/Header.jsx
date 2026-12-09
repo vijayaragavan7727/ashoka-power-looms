@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { COMPANY, NAV_ITEMS } from '../data/companyData';
+import CompanyLogo from './CompanyLogo';
 
 export default function Header({
   activeRoute,
@@ -58,22 +59,14 @@ export default function Header({
         role="banner"
       >
         <div className="corp-container corp-header__inner">
-          {/* Brand: Vector Circular Logo + Name + Tagline */}
+          {/* Brand: Official Circular Logo + Name + Tagline */}
           <a
             href="/"
             className="corp-header__brand"
             onClick={(e) => handleItemClick(e, NAV_ITEMS[0])}
             aria-label="Ashoka Power Looms — Home"
           >
-            <img
-              src={COMPANY.logoSvg}
-              alt="Ashoka Power Looms circular emblem"
-              width={56}
-              height={56}
-              className="corp-header__logo"
-              loading="eager"
-              decoding="async"
-            />
+            <CompanyLogo variant="header" className="corp-header__logo" eager />
             <span className="corp-header__brand-text">
               <span className="corp-header__name">{COMPANY.name}</span>
               <span className="corp-header__tagline">{COMPANY.tagline}</span>
@@ -152,12 +145,11 @@ export default function Header({
         >
           <div className="corp-drawer__head">
             <div className="corp-drawer__brand">
-              <img
-                src={COMPANY.logoSvg}
-                alt=""
-                width={44}
-                height={44}
+              <CompanyLogo
+                variant="drawer"
                 className="corp-drawer__logo"
+                eager={false}
+                decorative
               />
               <div>
                 <div className="corp-drawer__title">{COMPANY.name}</div>

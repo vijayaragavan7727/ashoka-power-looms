@@ -222,6 +222,25 @@
   min-width: 0;
 }
 
+/* Official Reusable Circular Logo Component */
+.company-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.company-logo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
 .corp-header__logo {
   width: 50px;
   height: 50px;
@@ -531,6 +550,30 @@
   }
 }
 
+.corp-hero__brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.corp-hero__emblem {
+  width: 96px;
+  height: 96px;
+  box-shadow:
+    0 0 0 2px rgba(255, 249, 232, 0.85),
+    0 0 18px 3px rgba(247, 219, 58, 0.42),
+    0 8px 22px rgba(2, 10, 24, 0.45);
+}
+
+@media (min-width: 768px) {
+  .corp-hero__emblem {
+    width: 112px;
+    height: 112px;
+  }
+}
+
 .corp-hero__badge {
   display: inline-flex;
   align-items: center;
@@ -543,7 +586,6 @@
   font-size: 12.5px;
   font-weight: 600;
   color: #dff8e7;
-  margin-bottom: 18px;
 }
 
 .corp-hero__badge-dot {
