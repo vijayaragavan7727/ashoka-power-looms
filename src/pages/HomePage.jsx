@@ -1,100 +1,72 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
-import { COMPANY } from '../data/companyData';
 import CompanyLogo from '../components/CompanyLogo';
 
-export default function HomePage({ onNavigate }) {
+const MARQUEE_REPEATS = [0, 1, 2, 3];
+
+function MarqueeGroup({ hidden = false }) {
+  return (
+    <div className="corp-hero-marquee__group" aria-hidden={hidden || undefined}>
+      {MARQUEE_REPEATS.map((idx) => (
+        <span key={idx} className="corp-hero-marquee__item">
+          <span className="corp-hero-marquee__name">ASHOKA POWER LOOMS</span>{' '}
+          <span className="corp-hero-marquee__place">SALEM</span>
+          <span className="corp-hero-marquee__dot" aria-hidden="true" />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export default function HomePage() {
   return (
     <section
       id="home"
-      className="corp-hero"
+      className="corp-hero corp-hero--centered"
       aria-label="Ashoka Power Looms Hero"
     >
-      <div className="corp-container corp-hero__grid">
-        <div className="corp-hero__copy">
-          <div className="corp-hero__brand-row">
-            <CompanyLogo variant="hero" className="corp-hero__emblem" eager />
-            <div className="corp-hero__badge">
-              <span className="corp-hero__badge-dot" aria-hidden="true" />
-              <span>Sivathapuram, Salem District, Tamil Nadu</span>
-            </div>
-          </div>
+      {/* Subtle centred radial ambient light behind the official logo */}
+      <div className="corp-hero__ambient" aria-hidden="true" />
 
-          <h1 className="corp-hero__title">
-            <span className="corp-hero__title-white">ASHOKA</span>{' '}
-            <span className="corp-hero__title-gold">POWER LOOMS</span>
-          </h1>
-
-          <p className="corp-hero__tagline">{COMPANY.tagline}</p>
-
-          <p className="corp-hero__intro">
-            Precision-engineered Shuttle Looms, Rapier Looms, and High-Speed Cam
-            Drive Electronic Jacquards built with 100% in-house manufacturing
-            and complete weaving setups under one roof.
-          </p>
-
-          <div className="corp-hero__ctas">
-            <a
-              href="/products"
-              className="corp-btn corp-btn--gold"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate({
-                  type: 'route',
-                  target: '/products',
-                  path: '/products',
-                });
-              }}
-            >
-              <span>Explore Products</span>
-              <ArrowRight size={17} strokeWidth={2.3} aria-hidden="true" />
-            </a>
-
-            <a
-              href="/contact"
-              className="corp-btn corp-btn--hero-outline"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate({
-                  type: 'route',
-                  target: '/contact',
-                  path: '/contact',
-                });
-              }}
-            >
-              <span>Contact Us</span>
-              <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-            </a>
-          </div>
+      <div className="corp-container corp-hero-center">
+        {/* 1. Large Circular Official Logo */}
+        <div className="corp-hero-center__logo-stage">
+          <div className="corp-hero-center__halo" aria-hidden="true" />
+          <CompanyLogo
+            variant="hero"
+            className="corp-hero-center__logo"
+            eager
+          />
         </div>
 
-        {/* Right Column: High-Quality Factory Floor Photograph */}
-        <div className="corp-hero__visual">
-          <figure className="corp-hero__media-card">
-            <picture>
-              <source srcSet={COMPANY.heroFactoryWebp} type="image/webp" />
-              <img
-                src={COMPANY.heroFactoryFallback}
-                alt="Ashoka Power Looms manufacturing floor with green power loom and rows of weaving machinery"
-                width={1024}
-                height={768}
-                className="corp-hero__img"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
-            <figcaption className="corp-hero__media-caption">
-              <span className="corp-hero__caption-pill">
-                100% In-House Plant
-              </span>
-              <span>Sivathapuram, Salem – 636307</span>
-            </figcaption>
-          </figure>
+        {/* 2. ASHOKA POWER LOOMS Heading */}
+        <h1 className="corp-hero-center__title">ASHOKA POWER LOOMS</h1>
+
+        {/* 3. SALEM Gold Subtitle */}
+        <p className="corp-hero-center__subtitle">SALEM</p>
+
+        {/* 4. Decorative Gold & Green Divider */}
+        <div className="corp-hero-center__divider" aria-hidden="true">
+          <span className="corp-hero-center__divider-line corp-hero-center__divider-line--left" />
+          <span className="corp-hero-center__divider-accent" />
+          <span className="corp-hero-center__divider-diamond" />
+          <span className="corp-hero-center__divider-accent" />
+          <span className="corp-hero-center__divider-line corp-hero-center__divider-line--right" />
         </div>
       </div>
 
-      {/* Decorative Green & Yellow Corporate Wave Transition */}
+      {/* 5. Continuous Seamless Horizontal Marquee */}
+      <div
+        className="corp-hero-marquee"
+        role="region"
+        aria-label="Ashoka Power Looms Salem"
+      >
+        <div className="corp-hero-marquee__track">
+          <MarqueeGroup />
+          <MarqueeGroup hidden />
+        </div>
+      </div>
+
+      {/* Existing Decorative Green & Yellow Corporate Wave Transition */}
       <div className="corp-hero__wave" aria-hidden="true">
         <svg
           viewBox="0 0 1440 110"
