@@ -1,39 +1,42 @@
 import React from 'react';
-import { ArrowRight, Cpu, Cog, ShieldCheck, Headphones } from 'lucide-react';
-import { COMPANY } from '../data/companyData';
 
-const ABOUT_PILLARS = [
+const ABOUT_SECTIONS = [
   {
-    id: 'manufacturing',
-    title: 'In-House Manufacturing Capabilities',
-    description:
-      'Complete in-plant fabrication covering laser cutting, drilling, CNC turning, and final loom assembly without outsourcing.',
-    Icon: Cog,
+    id: 'about-company',
+    heading: 'About Ashoka Power Looms',
+    bullets: [
+      'Welcome to Ashoka Power Looms, a premier textile machinery manufacturer based in Pethampatti, Salem, Tamil Nadu.',
+      'Backed by over 10 years of established company experience, we specialize in engineering and manufacturing high-performance Shuttle Power Looms, Rapier Shuttleless Looms, and High-Speed Cam-Type Electronic Jacquards tailored to modern weaving demands.',
+    ],
   },
   {
-    id: 'quality',
-    title: 'Quality Commitment',
-    description:
-      'Machines built using genuine, branded spares and precision-machined parts engineered for smooth, vibration-free operation.',
-    Icon: ShieldCheck,
+    id: 'leadership-expertise',
+    heading: 'Leadership & Technical Expertise',
+    bullets: [
+      'Ashoka Power Looms is led by two dedicated founders—Proprietor Mr. Selvam and Mr. Raja.',
+      'Both leaders bring 25+ years of hands-on technical and service experience in the textile machinery industry.',
+      'Because they personally understand and oversee every stage of fabrication, assembly, and machine maintenance, we are able to strictly assure top-tier build quality and reliable performance in every machine we deliver.',
+    ],
   },
   {
-    id: 'technology',
-    title: 'Weaving & Control Technology',
-    description:
-      "Rapier Looms from 150 cm to 300 cm width and High-Speed Cam Drive Electronic Jacquards featuring our own 'ASHOKA' branded modules.",
-    Icon: Cpu,
+    id: 'in-house-manufacturing',
+    heading: '100% In-House Manufacturing',
+    bullets: [
+      'Unlike conventional assemblers who rely on outsourced parts, we believe in complete manufacturing control.',
+      'Every frame and critical component is precision CNC laser-cut, drilled, and CNC-turned directly at our own factory facility before final assembly.',
+      'Using only genuine, branded spares and our own trusted ASHOKA modules, we ensure every machine delivers vibration-free speed, durability, and consistent fabric quality.',
+    ],
   },
   {
-    id: 'support',
-    title: 'Single-Roof Setup & Support',
-    description:
-      'Complete weaving setups with essential parts and fittings under one roof, designed for reliable performance and easy service.',
-    Icon: Headphones,
+    id: 'complete-weaving-solutions',
+    heading: 'Complete Weaving Solutions',
+    bullets: [
+      'At Ashoka Power Looms, we provide a complete weaving setup—supplying everything from the main machinery to essential accessories like Thandi sets and weight stone sets under one roof—backed by prompt technical service and reliable spare parts support.',
+    ],
   },
 ];
 
-export default function AboutPage({ onNavigate }) {
+export default function AboutPage() {
   return (
     <section
       id="about"
@@ -41,85 +44,30 @@ export default function AboutPage({ onNavigate }) {
       aria-labelledby="about-heading"
     >
       <div className="corp-container">
-        <div className="corp-about__top">
-          <div className="corp-about__copy">
+        <div className="corp-about-editorial">
+          <header className="corp-about-editorial__header">
             <span className="corp-eyebrow">About Us</span>
             <h2 id="about-heading" className="corp-section-title">
-              Dedicated Textile Machinery Manufacturing in{' '}
-              <span className="text-green">Salem, Tamil Nadu</span>
+              About <span className="text-green">Us</span>
             </h2>
+          </header>
 
-            <p className="corp-about__lead">
-              Ashoka Power Looms is a power loom manufacturing company based in
-              Sivathapuram, Salem District, Tamil Nadu.
-            </p>
-
-            <p className="corp-about__text">
-              We manufacture Shuttle Looms alongside Rapier Looms (150 cm to 300
-              cm Width) and High-Speed Cam Drive Electronic Jacquards (960,
-              1280, 1536, up to 5,120 Hooks) built with our own
-              &apos;ASHOKA&apos; branded modules. {COMPANY.inHouseStatement}
-            </p>
-
-            <div className="corp-about__actions">
-              <a
-                href="#products"
-                className="corp-btn corp-btn--green"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate({ target: 'products' });
-                }}
-              >
-                <span>View Our Products</span>
-                <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-              </a>
-
-              <a
-                href="#contact"
-                className="corp-btn corp-btn--navy"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate({ target: 'contact' });
-                }}
-              >
-                <span>Contact Us</span>
-                <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="corp-about__media">
-            <figure className="corp-about__figure">
-              <picture>
-                <source srcSet={COMPANY.buildingWebp} type="image/webp" />
-                <img
-                  src={COMPANY.buildingFallback}
-                  alt="Ashoka Power Looms manufacturing plant facility in Sivathapuram, Salem District"
-                  width={1024}
-                  height={723}
-                  className="corp-about__img"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-              <figcaption className="corp-about__figcaption">
-                Ashoka Power Looms Facility — Sivathapuram (Via), Salem District
-                – 636307
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div className="corp-about__pillars">
-          {ABOUT_PILLARS.map(({ id, title, description, Icon }) => (
-            <article key={id} className="corp-pillar-card">
-              <div className="corp-pillar-card__icon" aria-hidden="true">
-                <Icon size={22} strokeWidth={2.2} />
+          <div className="corp-about-editorial__sections">
+            {ABOUT_SECTIONS.map((section) => (
+              <div key={section.id} className="corp-about-editorial__group">
+                <h3 className="corp-about-editorial__heading">
+                  {section.heading}
+                </h3>
+                <ul className="corp-about-editorial__list">
+                  {section.bullets.map((point) => (
+                    <li key={point} className="corp-about-editorial__item">
+                      {point}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h3 className="corp-pillar-card__title">{title}</h3>
-              <p className="corp-pillar-card__desc">{description}</p>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
