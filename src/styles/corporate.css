@@ -906,6 +906,144 @@
   margin-top: auto;
 }
 
+/* 3-Product Weaving Machinery Grid (01 Shuttle Loom, 02 Rapier Looms, 03 Electronic Jacquard) */
+.corp-machinery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .corp-machinery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .corp-machinery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+  }
+}
+
+.corp-product-card__media--studio {
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #ffffff;
+  background-image: none;
+  padding: 54px 18px 16px;
+  min-height: 328px;
+  gap: 12px;
+}
+
+.corp-product-stage {
+  width: 100%;
+  flex: 1;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.corp-product-card__img--fade {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  aspect-ratio: 800 / 608;
+  object-fit: contain;
+  animation: corpPhotoFade 0.24s ease both;
+}
+
+@keyframes corpPhotoFade {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Shuttle Loom 2-View Gallery Controls */
+.corp-gallery-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #edf1f7;
+}
+
+.corp-gallery-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #d4dde9;
+  background: #ffffff;
+  color: var(--navy-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.corp-gallery-nav-btn:hover {
+  border-color: var(--ind-green);
+  background: var(--ind-green-soft);
+  color: var(--ind-green-dark);
+}
+
+.corp-gallery-thumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.corp-gallery-thumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1.5px solid #d6dfeb;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.corp-gallery-thumb:hover {
+  border-color: var(--corp-blue);
+}
+
+.corp-gallery-thumb.is-active {
+  border-color: var(--ind-green);
+  background: #f2fbf5;
+  box-shadow: 0 2px 8px rgba(17, 124, 56, 0.16);
+}
+
+.corp-gallery-thumb__img {
+  width: 38px;
+  height: 29px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 5px;
+}
+
+.corp-gallery-thumb__label {
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corp-product-card__img--fade {
+    animation: none;
+  }
+}
+
 /* 2 Specialized Machinery Cards Grid */
 .corp-products__grid {
   display: grid;
@@ -949,8 +1087,9 @@
 
 .corp-product-card__code {
   position: absolute;
-  top: 16px;
+  top: 14px;
   left: 16px;
+  z-index: 3;
   padding: 5px 12px;
   border-radius: 999px;
   background: var(--navy-deep);

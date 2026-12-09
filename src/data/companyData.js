@@ -55,82 +55,64 @@ export const CONTACTS = [
   },
 ];
 
-// A. TRADITIONAL LOOM CONFIGURATIONS (Source: Original Business Card)
-// Only verified supplied photographs are assigned; models awaiting dedicated
-// photographs display an explicit placeholder instead of misrepresenting another machine.
-export const TRADITIONAL_LOOMS = [
+// EXACT THREE MACHINE CATEGORIES IN ORDER:
+// 01. SHUTTLE LOOM (2 actual photographs in gallery)
+// 02. RAPIER LOOMS (1 actual photograph)
+// 03. ELECTRONIC JACQUARD (1 actual photograph)
+export const MACHINERY_PRODUCTS = [
   {
-    id: 'loom-1x2',
+    id: 'shuttle-loom',
     code: '01',
-    name: '1×2 Loom',
-    category: 'Traditional Loom Configuration',
-    image: '/images/looms/loom-1x2.webp',
-    fallbackImage: '/images/looms/loom-1x2.png',
-    width: 800,
-    height: 608,
-    imageAlt: 'Ashoka Power Looms — 1×2 Loom machine photograph',
+    name: 'Shuttle Loom',
+    specLabel: 'Available Configurations',
+    specValue: '1×2, 1×4 Under Pick, 2×2, 4×4 Pick & Pick, 7 Shuttle',
+    images: [
+      {
+        src: '/images/looms/loom-1x2.webp',
+        fallback: '/images/looms/loom-1x2.png',
+        thumb: '/images/looms/thumbs/loom-1x2.webp',
+        width: 800,
+        height: 608,
+        label: 'View 1',
+        alt: 'Ashoka Power Looms Shuttle Loom — Front-left mechanical view',
+      },
+      {
+        src: '/images/looms/loom-1x4-under-pick.webp',
+        fallback: '/images/looms/loom-1x4-under-pick.png',
+        thumb: '/images/looms/thumbs/loom-1x4-under-pick.webp',
+        width: 800,
+        height: 608,
+        label: 'View 2',
+        alt: 'Ashoka Power Looms Shuttle Loom — Drive-side view with motor and flywheel',
+      },
+    ],
+    descriptions: [
+      'Traditional power loom manufactured in-house at our Sivathapuram, Salem plant with precision-machined frames and mechanical assemblies.',
+      'Available across multiple shuttle loom configurations to suit diverse textile weaving requirements.',
+    ],
+    highlights: [
+      '100% in-house laser-cut, drilled, and CNC-turned frame and parts',
+      'Configurations: 1×2, 1×4 Under Pick, 2×2, 4×4 Pick & Pick, 7 Shuttle',
+      'Built for dependable day-to-day textile weaving',
+    ],
   },
-  {
-    id: 'loom-1x4-under-pick',
-    code: '02',
-    name: '1×4 Under Pick Loom',
-    category: 'Traditional Loom Configuration',
-    image: '/images/looms/loom-1x4-under-pick.webp',
-    fallbackImage: '/images/looms/loom-1x4-under-pick.png',
-    width: 800,
-    height: 608,
-    imageAlt: 'Ashoka Power Looms — 1×4 Under Pick Loom machine photograph',
-  },
-  {
-    id: 'loom-2x2',
-    code: '03',
-    name: '2×2 Loom',
-    category: 'Traditional Loom Configuration',
-    image: null,
-    fallbackImage: null,
-    width: 800,
-    height: 608,
-    imageAlt: '2×2 Loom — actual machine photograph pending',
-  },
-  {
-    id: 'loom-4x4-pick-pick',
-    code: '04',
-    name: '4×4 Pick & Pick Loom',
-    category: 'Traditional Loom Configuration',
-    image: null,
-    fallbackImage: null,
-    width: 800,
-    height: 608,
-    imageAlt: '4×4 Pick & Pick Loom — actual machine photograph pending',
-  },
-  {
-    id: 'loom-7-shuttle',
-    code: '05',
-    name: '7 Shuttle Loom',
-    category: 'Traditional Loom Configuration',
-    image: null,
-    fallbackImage: null,
-    width: 800,
-    height: 608,
-    imageAlt: '7 Shuttle Loom — actual machine photograph pending',
-  },
-];
-
-// B. SPECIALIZED MACHINERY
-export const SPECIALIZED_PRODUCTS = [
   {
     id: 'rapier-looms',
-    code: '06',
+    code: '02',
     name: 'Rapier Looms',
-    category: 'Specialized Machinery',
     specLabel: 'Available Sizes',
     specValue: '150 cm to 300 cm Width',
-    image: '/images/looms/loom-2x2.webp',
-    fallbackImage: '/images/looms/loom-2x2.png',
-    width: 800,
-    height: 608,
-    imageAlt:
-      'Ashoka Power Looms Rapier Loom complete weaving setup (150 cm to 300 cm Width)',
+    images: [
+      {
+        src: '/images/looms/loom-2x2.webp',
+        fallback: '/images/looms/loom-2x2.png',
+        thumb: '/images/looms/thumbs/loom-2x2.webp',
+        width: 800,
+        height: 608,
+        label: 'Rapier Loom',
+        alt: 'Ashoka Power Looms Rapier Loom complete weaving setup (150 cm to 300 cm Width)',
+      },
+    ],
     descriptions: [
       'Built exclusively using genuine, branded spares and precision-machined parts for smooth, high-speed, and vibration-free operation.',
       'No need to source loom accessories separately - we provide a complete weaving setup including all essential parts and fittings under one roof.',
@@ -143,17 +125,21 @@ export const SPECIALIZED_PRODUCTS = [
   },
   {
     id: 'electronic-jacquard',
-    code: '07',
+    code: '03',
     name: 'Electronic Jacquard',
-    category: 'Specialized Machinery',
     specLabel: 'Available Hooks',
     specValue: '960, 1280, 1536, up to 5,120 Hooks',
-    image: '/images/looms/loom-4x4-pick-pick.webp',
-    fallbackImage: '/images/looms/loom-4x4-pick-pick.png',
-    width: 800,
-    height: 608,
-    imageAlt:
-      'Ashoka Power Looms High-Speed Cam Drive Electronic Jacquard machine with ASHOKA branded modules',
+    images: [
+      {
+        src: '/images/looms/loom-4x4-pick-pick.webp',
+        fallback: '/images/looms/loom-4x4-pick-pick.png',
+        thumb: '/images/looms/thumbs/loom-4x4-pick-pick.webp',
+        width: 800,
+        height: 608,
+        label: 'Electronic Jacquard',
+        alt: 'Ashoka Power Looms High-Speed Cam Drive Electronic Jacquard machine with ASHOKA branded modules',
+      },
+    ],
     descriptions: [
       'High-Speed Cam Drive Machine, Precision-engineered for smooth, vibration-free high-speed weaving.',
       "Built with our own 'ASHOKA' branded modules for reliable performance and easy service.",
@@ -166,10 +152,10 @@ export const SPECIALIZED_PRODUCTS = [
   },
 ];
 
-export const ALL_PRODUCTS = [...TRADITIONAL_LOOMS, ...SPECIALIZED_PRODUCTS];
-
-// Preserve PRODUCTS alias pointing to specialized machinery for backward compatibility
-export const PRODUCTS = SPECIALIZED_PRODUCTS;
+// Preserved exports so Footer and ContactSection remain cleanly compatible
+export const SPECIALIZED_PRODUCTS = MACHINERY_PRODUCTS.slice(1);
+export const ALL_PRODUCTS = MACHINERY_PRODUCTS;
+export const PRODUCTS = MACHINERY_PRODUCTS;
 
 export const NAV_ITEMS = [
   { id: 'home', label: 'Home', type: 'section', target: 'home', path: '/' },
