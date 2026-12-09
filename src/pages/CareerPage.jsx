@@ -1,10 +1,8 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import {
   Briefcase,
   Wrench,
   ShieldCheck,
-  Upload,
-  FileText,
   AlertCircle,
   Phone,
   MapPin,
@@ -18,14 +16,6 @@ import {
 } from '../data/companyData';
 import '../styles/career.css';
 
-const ALLOWED_EXTENSIONS = ['.pdf', '.doc', '.docx'];
-const ALLOWED_MIME_TYPES = [
-  'application/pdf',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-];
-const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5 MB
-
 const INITIAL_FORM = {
   fullName: '',
   mobile: '',
@@ -38,52 +28,12 @@ const INITIAL_FORM = {
 
 export default function CareerPage({ onNavigate }) {
   const [form, setForm] = useState(INITIAL_FORM);
-  const [resumeFile, setResumeFile] = useState(null);
   const [errors, setErrors] = useState({});
   const [validatedSubmission, setValidatedSubmission] = useState(null);
-  const fileInputRef = useRef(null);
 
   const handleFieldChange = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: '' }));
-  };
-
-  const handleFileChange = (event) => {
-    const file = event.target.files?.[0] || null;
-    setValidatedSubmission(null);
-
-    if (!file) {
-      setResumeFile(null);
-      setErrors((prev) => ({ ...prev, resume: '' }));
-      return;
-    }
-
-    const lowerName = file.name.toLowerCase();
-    const extOk = ALLOWED_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
-    const mimeOk = !file.type || ALLOWED_MIME_TYPES.includes(file.type);
-
-    if (!extOk || !mimeOk) {
-      setResumeFile(null);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-      setErrors((prev) => ({
-        ...prev,
-        resume: 'Only PDF, DOC, or DOCX resume files are accepted.',
-      }));
-      return;
-    }
-
-    if (file.size > MAX_RESUME_BYTES) {
-      setResumeFile(null);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-      setErrors((prev) => ({
-        ...prev,
-        resume: 'Resume file size must be 5 MB or smaller.',
-      }));
-      return;
-    }
-
-    setResumeFile(file);
-    setErrors((prev) => ({ ...prev, resume: '' }));
   };
 
   const validate = () => {
@@ -112,9 +62,6 @@ export default function CareerPage({ onNavigate }) {
       next.introduction =
         'Please write a short introduction (at least 15 characters).';
     }
-    if (!resumeFile) {
-      next.resume = 'Please attach your resume (PDF, DOC, or DOCX, max 5 MB).';
-    }
     return next;
   };
 
@@ -128,14 +75,11 @@ export default function CareerPage({ onNavigate }) {
       return;
     }
 
-    // Prepare structured FormData payload for future backend integration.
-    // The resume stays strictly in local browser memory and is NOT uploaded
-    // or exposed publicly because no backend submission endpoint is connected yet.
+    // Structured payload ready for future secure backend endpoint.
+    // No backend service is connected yet, so no false success is shown.
     setValidatedSubmission({
       fullName: form.fullName.trim(),
       position: form.position.trim(),
-      resumeName: resumeFile.name,
-      resumeSizeKB: (resumeFile.size / 1024).toFixed(1),
     });
   };
 
@@ -221,9 +165,9 @@ export default function CareerPage({ onNavigate }) {
             <p>
               We welcome enquiries from skilled technicians, machine operators,
               assembly specialists, engineers, and motivated freshers interested
-              in textile machinery manufacturing. Submit your application
-              details below or contact our plant management directly to enquire
-              about current employment opportunities.
+              in textile machinery manufacturing. Share your background below or
+              contact our plant management directly to enquire about current
+              employment opportunities.
             </p>
           </article>
         </div>
@@ -236,15 +180,14 @@ export default function CareerPage({ onNavigate }) {
         aria-labelledby="career-form-heading"
       >
         <div className="corp-container career-apply__grid">
-          {/* Application Form */}
+          {/* Application Form (7 Fields — No File/Resume Upload) */}
           <div className="career-form-card">
             <h2 id="career-form-heading" className="career-form-card__title">
               Career Application Form
             </h2>
             <p className="career-form-card__sub">
-              Complete all required fields and attach your resume (PDF, DOC, or
-              DOCX up to 5 MB). Uploaded files are validated locally and are
-              never exposed publicly.
+              Complete the seven fields below with your contact details,
+              qualifications, experience, and a brief introduction.
             </p>
 
             <form
@@ -434,66 +377,6 @@ export default function CareerPage({ onNavigate }) {
                 )}
               </div>
 
-              {/* Secure Resume Upload Field */}
-              <div className="corp-form__field">
-                <label htmlFor="career-resume" className="corp-form__label">
-                  Resume Upload (PDF, DOC, DOCX — Max 5 MB){' '}
-                  <span aria-hidden="true">*</span>
-                </label>
-                <div
-                  className={`career-upload ${
-                    errors.resume ? 'is-invalid' : ''
-                  } ${resumeFile ? 'has-file' : ''}`}
-                >
-                  <input
-                    ref={fileInputRef}
-                    id="career-resume"
-                    name="resume"
-                    type="file"
-                    accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                    onChange={handleFileChange}
-                    className="career-upload__input"
-                  />
-                  <div className="career-upload__visual">
-                    {resumeFile ? (
-                      <>
-                        <FileText
-                          size={22}
-                          strokeWidth={2.2}
-                          className="career-upload__icon career-upload__icon--ok"
-                          aria-hidden="true"
-                        />
-                        <div className="career-upload__meta">
-                          <strong>{resumeFile.name}</strong>
-                          <span>
-                            {(resumeFile.size / 1024).toFixed(1)} KB • Ready for
-                            secure backend upload
-                          </span>
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <Upload
-                          size={22}
-                          strokeWidth={2.2}
-                          className="career-upload__icon"
-                          aria-hidden="true"
-                        />
-                        <div className="career-upload__meta">
-                          <strong>Click to choose your resume file</strong>
-                          <span>Accepted formats: PDF, DOC, DOCX (max 5 MB)</span>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-                {errors.resume && (
-                  <p className="corp-form__error" role="alert">
-                    {errors.resume}
-                  </p>
-                )}
-              </div>
-
               <button type="submit" className="corp-btn corp-btn--primary">
                 <span>Submit Application</span>
               </button>
@@ -512,25 +395,24 @@ export default function CareerPage({ onNavigate }) {
                     </strong>
                   </div>
                   <p>
-                    All required fields and resume file{' '}
-                    <strong>{validatedSubmission.resumeName}</strong> (
-                    {validatedSubmission.resumeSizeKB} KB) passed validation.
-                    However, this static frontend does not have a live backend
-                    API or secure file-storage endpoint configured yet, so your
-                    application and resume have{' '}
-                    <strong>not been transmitted or stored</strong>.
+                    Thank you, <strong>{validatedSubmission.fullName}</strong>.
+                    All required application fields for{' '}
+                    <strong>{validatedSubmission.position}</strong> passed
+                    validation. However, this website does not yet have a
+                    configured server-side submission backend, so your details
+                    have <strong>not been transmitted or stored</strong>.
                   </p>
                   <p>
-                    Until the secure submission backend is connected, please
-                    contact our plant management directly by phone or visit our
-                    Salem facility to submit your resume in person.
+                    Please contact our plant management directly by phone or
+                    visit our Sivathapuram, Salem facility to follow up on
+                    career opportunities.
                   </p>
                 </div>
               )}
             </form>
           </div>
 
-          {/* Right Sidebar: Plant Contact Info & Privacy Note */}
+          {/* Right Sidebar: Plant Contact Info & Application Note */}
           <aside className="career-sidebar" aria-label="Plant Contact Information">
             <div className="career-sidebar__card">
               <h3 className="career-sidebar__title">Direct Plant Contact</h3>
@@ -571,20 +453,20 @@ export default function CareerPage({ onNavigate }) {
             <div className="career-sidebar__card career-sidebar__card--privacy">
               <div className="career-sidebar__privacy-head">
                 <ShieldCheck size={20} strokeWidth={2.2} aria-hidden="true" />
-                <h3>Resume Handling &amp; Privacy</h3>
+                <h3>Application Guidelines</h3>
               </div>
               <ul className="career-sidebar__list">
                 <li>
                   <CheckCircle2 size={15} strokeWidth={2.2} aria-hidden="true" />
-                  <span>Client-side type and size validation (PDF/DOC/DOCX, max 5 MB).</span>
+                  <span>Provide accurate mobile and email details for direct follow-up.</span>
                 </li>
                 <li>
                   <CheckCircle2 size={15} strokeWidth={2.2} aria-hidden="true" />
-                  <span>Resumes are never published to public directories or exposed URLs.</span>
+                  <span>Clearly mention your qualification, experience, and area of interest.</span>
                 </li>
                 <li>
                   <CheckCircle2 size={15} strokeWidth={2.2} aria-hidden="true" />
-                  <span>Structured to connect cleanly to a private serverless upload endpoint.</span>
+                  <span>Form structure is ready to connect to a secure backend submission API.</span>
                 </li>
               </ul>
             </div>
