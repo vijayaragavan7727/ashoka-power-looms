@@ -1539,6 +1539,21 @@
   color: var(--ind-green);
 }
 
+.corp-about-editorial__highlight {
+  font-weight: 700;
+  color: var(--ind-green-dark);
+  background: linear-gradient(
+    180deg,
+    rgba(247, 219, 58, 0.24) 0%,
+    rgba(234, 185, 37, 0.34) 100%
+  );
+  border-bottom: 2px solid var(--gold-main);
+  padding: 1px 6px;
+  border-radius: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* Dedicated Contact Page Hero (/contact) */
 .contact-page-hero {
   background:

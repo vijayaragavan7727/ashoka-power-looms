@@ -14,7 +14,13 @@ const ABOUT_SECTIONS = [
     heading: 'Leadership & Technical Expertise',
     bullets: [
       'Ashoka Power Looms is led by two dedicated founders—Proprietor Mr. Selvam and Mr. Raja.',
-      'Both leaders bring 25+ years of hands-on technical and service experience in the textile machinery industry.',
+      <>
+        Both leaders bring{' '}
+        <strong className="corp-about-editorial__highlight">
+          25+ years of hands-on technical and service experience in the textile
+          machinery industry.
+        </strong>
+      </>,
       'Because they personally understand and oversee every stage of fabrication, assembly, and machine maintenance, we are able to strictly assure top-tier build quality and reliable performance in every machine we deliver.',
     ],
   },
@@ -59,8 +65,11 @@ export default function AboutPage() {
                   {section.heading}
                 </h3>
                 <ul className="corp-about-editorial__list">
-                  {section.bullets.map((point) => (
-                    <li key={point} className="corp-about-editorial__item">
+                  {section.bullets.map((point, index) => (
+                    <li
+                      key={`${section.id}-${index}`}
+                      className="corp-about-editorial__item"
+                    >
                       {point}
                     </li>
                   ))}
