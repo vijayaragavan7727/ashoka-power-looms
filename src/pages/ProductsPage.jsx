@@ -1,160 +1,49 @@
-import React, { useEffect, useState } from 'react';
-import {
-  ArrowRight,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-} from 'lucide-react';
-import { MACHINERY_PRODUCTS } from '../data/companyData';
+import React, { useEffect } from 'react';
+import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
 
-function ProductCard({ product, onProductEnquiry }) {
-  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
-  const hasGallery = product.images.length > 1;
-  const activeImage = product.images[activePhotoIndex] || product.images[0];
+const SHUTTLE_MODELS = [
+  {
+    number: '1',
+    name: 'Under Pick Looms (1x2, 1x4)',
+    description:
+      'Engineered for smooth, high-precision weaving of wider fabrics and intricate patterns.',
+  },
+  {
+    number: '2',
+    name: 'Pick & Pick Looms (2x2, 4x4)',
+    description:
+      'Built for multi-color weft insertion and complex designs with exceptional speed and accuracy.',
+  },
+  {
+    number: '3',
+    name: '7 Shuttle Loom',
+    description:
+      'Heavy-duty construction tailored for specialized multi-shuttle fabric production.',
+  },
+];
 
-  const handlePrevPhoto = () => {
-    setActivePhotoIndex((prev) =>
-      prev === 0 ? product.images.length - 1 : prev - 1
-    );
-  };
+const SHUTTLE_ADDONS = [
+  'Manual Picks Reed System',
+  'Electronic Picks Reed System',
+  'Smart Control System (Smart Loom)',
+];
 
-  const handleNextPhoto = () => {
-    setActivePhotoIndex((prev) =>
-      prev === product.images.length - 1 ? 0 : prev + 1
-    );
-  };
-
-  return (
-    <article
-      id={product.id}
-      className="corp-product-card corp-product-card--three reveal is-visible"
-    >
-      {/* Pure #FFFFFF White Studio Image Container */}
-      <div className="corp-product-card__media corp-product-card__media--studio">
-        <span className="corp-product-card__code">Product {product.code}</span>
-
-        <div className="corp-product-stage">
-          <picture key={activeImage.src}>
-            <source srcSet={activeImage.src} type="image/webp" />
-            <img
-              src={activeImage.fallback}
-              alt={activeImage.alt}
-              width={activeImage.width}
-              height={activeImage.height}
-              className="corp-product-card__img corp-product-card__img--fade"
-              loading={product.code === '01' ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-          </picture>
-        </div>
-
-        {/* Two-View Interactive Gallery Switcher (for Shuttle Loom) */}
-        {hasGallery && (
-          <div
-            className="corp-gallery-bar"
-            role="group"
-            aria-label={`${product.name} photograph views`}
-          >
-            <button
-              type="button"
-              className="corp-gallery-nav-btn"
-              onClick={handlePrevPhoto}
-              aria-label={`Previous ${product.name} view`}
-            >
-              <ChevronLeft size={15} strokeWidth={2.3} aria-hidden="true" />
-            </button>
-
-            <div className="corp-gallery-thumbs" role="tablist">
-              {product.images.map((img, idx) => {
-                const isSelected = idx === activePhotoIndex;
-                return (
-                  <button
-                    key={img.src}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    aria-label={`${product.name} ${img.label}`}
-                    className={`corp-gallery-thumb ${
-                      isSelected ? 'is-active' : ''
-                    }`}
-                    onClick={() => setActivePhotoIndex(idx)}
-                  >
-                    <img
-                      src={img.thumb || img.src}
-                      alt=""
-                      width={200}
-                      height={152}
-                      className="corp-gallery-thumb__img"
-                      loading="eager"
-                      decoding="async"
-                    />
-                    <span className="corp-gallery-thumb__label">
-                      {img.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              className="corp-gallery-nav-btn"
-              onClick={handleNextPhoto}
-              aria-label={`Next ${product.name} view`}
-            >
-              <ChevronRight size={15} strokeWidth={2.3} aria-hidden="true" />
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Product Body */}
-      <div className="corp-product-card__body">
-        <h2 className="corp-product-card__title">{product.name}</h2>
-
-        <div className="corp-product-card__spec">
-          <span className="corp-product-card__spec-label">
-            {product.specLabel}:
-          </span>{' '}
-          <strong className="corp-product-card__spec-value">
-            {product.specValue}
-          </strong>
-        </div>
-
-        <div className="corp-product-card__desc">
-          {product.descriptions.map((para) => (
-            <p key={para}>{para}</p>
-          ))}
-        </div>
-
-        <ul className="corp-product-card__list">
-          {product.highlights.map((item) => (
-            <li key={item}>
-              <CheckCircle2
-                size={16}
-                strokeWidth={2.2}
-                className="corp-product-card__check"
-                aria-hidden="true"
-              />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="corp-product-card__actions">
-          <button
-            type="button"
-            className="corp-btn corp-btn--primary"
-            onClick={() => onProductEnquiry(product.name)}
-          >
-            <span>Product Enquiry</span>
-            <ArrowRight size={16} strokeWidth={2.3} aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-    </article>
-  );
-}
+const SHUTTLE_IMAGES = [
+  {
+    webp: '/images/looms/loom-1x2.webp',
+    fallback: '/images/looms/loom-1x2.png',
+    width: 800,
+    height: 608,
+    alt: 'Ashoka Power Looms Shuttle Loom — Front mechanical view',
+  },
+  {
+    webp: '/images/looms/loom-1x4-under-pick.webp',
+    fallback: '/images/looms/loom-1x4-under-pick.png',
+    width: 800,
+    height: 608,
+    alt: 'Ashoka Power Looms Shuttle Loom — Drive-side view with motor and flywheel',
+  },
+];
 
 export default function ProductsPage({ onProductEnquiry, onNavigate }) {
   useEffect(() => {
@@ -171,9 +60,9 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
 
   return (
     <div className="products-page">
-      {/* Page Hero with Breadcrumb */}
+      {/* Page Header with Breadcrumb */}
       <section className="corp-page-hero" aria-labelledby="products-heading">
-        <div className="corp-container corp-page-hero__inner">
+        <div className="prod-container corp-page-hero__inner">
           <nav className="corp-breadcrumb" aria-label="Breadcrumb">
             <a
               href="/"
@@ -205,28 +94,244 @@ export default function ProductsPage({ onProductEnquiry, onNavigate }) {
           </h1>
 
           <p className="corp-page-hero__sub">
-            Shuttle Looms, Rapier Looms, and Electronic Jacquard systems
-            engineered and manufactured 100% in-house under one roof.
+            Precision-engineered looms, manufactured 100% in-house under one
+            roof.
           </p>
         </div>
       </section>
 
-      {/* EXACT 3 CATEGORIES IN ORDER: 01 Shuttle Loom, 02 Rapier Looms, 03 Electronic Jacquard */}
+      {/* Three Widescreen Horizontal Industrial Product Sections */}
       <section
         id="products"
-        className="corp-section corp-products"
+        className="prod-showcase"
         aria-label="Ashoka Power Looms Machinery Catalogue"
       >
-        <div className="corp-container">
-          <div className="corp-machinery-grid">
-            {MACHINERY_PRODUCTS.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onProductEnquiry={onProductEnquiry}
-              />
-            ))}
-          </div>
+        <div className="prod-container prod-showcase__stack">
+          {/* ================================================================
+              PRODUCT 01 — SHUTTLE LOOMS (Two vertically stacked photos LEFT)
+              ================================================================ */}
+          <article
+            id="shuttle-loom"
+            className="prod-row"
+            aria-labelledby="shuttle-looms-title"
+          >
+            <div className="prod-row__media prod-row__media--stacked">
+              {SHUTTLE_IMAGES.map((img, index) => (
+                <figure key={img.webp} className="prod-row__photo-frame">
+                  <picture>
+                    <source srcSet={img.webp} type="image/webp" />
+                    <img
+                      src={img.fallback}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      className="prod-row__img"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : undefined}
+                      decoding="async"
+                    />
+                  </picture>
+                </figure>
+              ))}
+            </div>
+
+            <div className="prod-row__info">
+              <div className="prod-row__header">
+                <span className="prod-row__code">Product 01</span>
+                <h2 id="shuttle-looms-title" className="prod-row__title">
+                  SHUTTLE LOOMS
+                </h2>
+              </div>
+
+              <div className="prod-row__block">
+                <h3 className="prod-row__subheading">Available Models:</h3>
+                <ol className="prod-models-list">
+                  {SHUTTLE_MODELS.map((model) => (
+                    <li key={model.number} className="prod-models-list__item">
+                      <span
+                        className="prod-models-list__num"
+                        aria-hidden="true"
+                      >
+                        {model.number}
+                      </span>
+                      <div className="prod-models-list__content">
+                        <h4 className="prod-models-list__name">{model.name}</h4>
+                        <p className="prod-models-list__desc">
+                          {model.description}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="prod-row__addons">
+                <h3 className="prod-row__subheading">
+                  Advanced Add-on Systems (Customizable):
+                </h3>
+                <ul className="prod-addons-list">
+                  {SHUTTLE_ADDONS.map((addon) => (
+                    <li key={addon} className="prod-addons-list__item">
+                      <CheckCircle2
+                        size={18}
+                        strokeWidth={2.2}
+                        className="prod-addons-list__icon"
+                        aria-hidden="true"
+                      />
+                      <span>{addon}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="prod-row__footer">
+                <button
+                  type="button"
+                  className="corp-btn corp-btn--primary"
+                  onClick={() => onProductEnquiry('Shuttle Loom')}
+                >
+                  <span>Enquire About Shuttle Looms</span>
+                  <ArrowRight size={16} strokeWidth={2.3} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </article>
+
+          {/* ================================================================
+              PRODUCT 02 — RAPIER LOOMS (Single photo LEFT, Description RIGHT)
+              ================================================================ */}
+          <article
+            id="rapier-looms"
+            className="prod-row"
+            aria-labelledby="rapier-looms-title"
+          >
+            <div className="prod-row__media">
+              <figure className="prod-row__photo-frame prod-row__photo-frame--single">
+                <picture>
+                  <source
+                    srcSet="/images/looms/loom-2x2.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="/images/looms/loom-2x2.png"
+                    alt="Ashoka Power Looms Rapier Loom complete weaving setup (150 cm to 300 cm Width)"
+                    width={800}
+                    height={608}
+                    className="prod-row__img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </figure>
+            </div>
+
+            <div className="prod-row__info">
+              <div className="prod-row__header">
+                <span className="prod-row__code">Product 02</span>
+                <h2 id="rapier-looms-title" className="prod-row__title">
+                  RAPIER LOOMS
+                </h2>
+              </div>
+
+              <div className="prod-row__spec-band">
+                <span className="prod-row__spec-label">Available Sizes:</span>
+                <strong className="prod-row__spec-value">
+                  150 cm to 300 cm Width.
+                </strong>
+              </div>
+
+              <div className="prod-row__desc">
+                <p>
+                  Built exclusively using genuine, branded spares and
+                  precision-machined parts for smooth, high-speed, and
+                  vibration-free operation.
+                </p>
+                <p>
+                  No need to source loom accessories separately — we provide a
+                  complete weaving setup including all essential parts and
+                  fittings under one roof.
+                </p>
+              </div>
+
+              <div className="prod-row__footer">
+                <button
+                  type="button"
+                  className="corp-btn corp-btn--primary"
+                  onClick={() => onProductEnquiry('Rapier Looms')}
+                >
+                  <span>Enquire About Rapier Looms</span>
+                  <ArrowRight size={16} strokeWidth={2.3} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </article>
+
+          {/* ================================================================
+              PRODUCT 03 — ELECTRONIC JACQUARD (Photo LEFT, Description RIGHT)
+              ================================================================ */}
+          <article
+            id="electronic-jacquard"
+            className="prod-row"
+            aria-labelledby="electronic-jacquard-title"
+          >
+            <div className="prod-row__media">
+              <figure className="prod-row__photo-frame prod-row__photo-frame--single">
+                <picture>
+                  <source
+                    srcSet="/images/looms/loom-4x4-pick-pick.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="/images/looms/loom-4x4-pick-pick.png"
+                    alt="Ashoka Power Looms High-Speed Cam Drive Electronic Jacquard machine with ASHOKA-branded modules"
+                    width={800}
+                    height={608}
+                    className="prod-row__img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </figure>
+            </div>
+
+            <div className="prod-row__info">
+              <div className="prod-row__header">
+                <span className="prod-row__code">Product 03</span>
+                <h2 id="electronic-jacquard-title" className="prod-row__title">
+                  ELECTRONIC JACQUARD
+                </h2>
+              </div>
+
+              <div className="prod-row__spec-band">
+                <span className="prod-row__spec-label">Available Hooks:</span>
+                <strong className="prod-row__spec-value">
+                  960, 1280, 1536, up to 5,120 Hooks.
+                </strong>
+              </div>
+
+              <div className="prod-row__desc">
+                <p>
+                  High-Speed Cam Drive Machine, precision-engineered for smooth,
+                  vibration-free high-speed weaving.
+                </p>
+                <p>
+                  Built with our own ASHOKA-branded modules for reliable
+                  performance and easy service.
+                </p>
+              </div>
+
+              <div className="prod-row__footer">
+                <button
+                  type="button"
+                  className="corp-btn corp-btn--primary"
+                  onClick={() => onProductEnquiry('Electronic Jacquard')}
+                >
+                  <span>Enquire About Electronic Jacquard</span>
+                  <ArrowRight size={16} strokeWidth={2.3} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
     </div>
