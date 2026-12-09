@@ -103,11 +103,11 @@ export const MACHINERY_PRODUCTS = [
     specValue: '150 cm to 300 cm Width',
     images: [
       {
-        src: '/images/looms/loom-2x2.webp',
-        fallback: '/images/looms/loom-2x2.png',
-        thumb: '/images/looms/thumbs/loom-2x2.webp',
-        width: 800,
-        height: 608,
+        src: '/images/looms/rapier-loom-official.webp',
+        fallback: '/images/looms/rapier-loom-official.jpg',
+        thumb: '/images/looms/rapier-loom-official.webp',
+        width: 705,
+        height: 1024,
         label: 'Rapier Loom',
         alt: 'Ashoka Power Looms Rapier Loom complete weaving setup (150 cm to 300 cm Width)',
       },

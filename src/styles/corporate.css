@@ -2646,6 +2646,14 @@
   background: #ffffff;
 }
 
+.prod-row__img--portrait {
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(360px, 42vw, 540px);
+  aspect-ratio: 705 / 1024;
+  object-fit: contain;
+}
+
 /* RIGHT COLUMN (~55%): Industrial Product Specification & Description */
 .prod-row__info {
   min-width: 0;

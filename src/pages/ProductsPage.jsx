@@ -162,15 +162,15 @@ export default function ProductsPage({ onProductEnquiry }) {
               <figure className="prod-row__photo-frame prod-row__photo-frame--single">
                 <picture>
                   <source
-                    srcSet="/images/looms/loom-2x2.webp"
+                    srcSet="/images/looms/rapier-loom-official.webp"
                     type="image/webp"
                   />
                   <img
-                    src="/images/looms/loom-2x2.png"
+                    src="/images/looms/rapier-loom-official.jpg"
                     alt="Ashoka Power Looms Rapier Loom complete weaving setup (150 cm to 300 cm Width)"
-                    width={800}
-                    height={608}
-                    className="prod-row__img"
+                    width={705}
+                    height={1024}
+                    className="prod-row__img prod-row__img--portrait"
                     loading="lazy"
                     decoding="async"
                   />
