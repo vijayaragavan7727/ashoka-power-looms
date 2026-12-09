@@ -157,16 +157,37 @@ export const ALL_PRODUCTS = MACHINERY_PRODUCTS;
 export const PRODUCTS = MACHINERY_PRODUCTS;
 
 export const NAV_ITEMS = [
-  { id: 'home', label: 'Home', type: 'section', target: 'home', path: '/' },
-  { id: 'about', label: 'About Us', type: 'section', target: 'about', path: '/#about' },
-  { id: 'products', label: 'Products', type: 'section', target: 'products', path: '/#products' },
+  { id: 'home', code: '01', label: 'Home', type: 'route', target: '/', path: '/' },
   {
-    id: 'manufacturing',
-    label: 'Manufacturing',
-    type: 'section',
-    target: 'manufacturing',
-    path: '/#manufacturing',
+    id: 'products',
+    code: '02',
+    label: 'Products',
+    type: 'route',
+    target: '/products',
+    path: '/products',
   },
-  { id: 'career', label: 'Career', type: 'route', target: '/career', path: '/career' },
-  { id: 'contact', label: 'Contact Us', type: 'route', target: '/contact', path: '/contact' },
+  {
+    id: 'about',
+    code: '03',
+    label: 'About Us',
+    type: 'route',
+    target: '/about',
+    path: '/about',
+  },
+  {
+    id: 'career',
+    code: '04',
+    label: 'Career',
+    type: 'route',
+    target: '/career',
+    path: '/career',
+  },
+  {
+    id: 'contact',
+    code: '05',
+    label: 'Contact Us',
+    type: 'route',
+    target: '/contact',
+    path: '/contact',
+  },
 ];

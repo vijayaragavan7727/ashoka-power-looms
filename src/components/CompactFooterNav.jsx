@@ -43,8 +43,8 @@ export default function CompactFooterNav({
   const isContact = index === NAV_ROUTES.length - 1;
   const verifiedEmail = COMPACT_FOOTER_CONTACT.email.trim();
 
-  const prevLabel = isContact ? '← Manufacturing Focus' : '← Previous';
-  const nextLabel = isHome ? 'Explore About Us →' : 'Next →';
+  const prevLabel = isContact ? '← Career' : '← Previous';
+  const nextLabel = isHome ? 'Explore Products →' : 'Next →';
 
   return (
     <footer

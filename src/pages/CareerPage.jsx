@@ -6,7 +6,7 @@ import {
   AlertCircle,
   Phone,
   MapPin,
-  ArrowLeft,
+  ChevronRight,
   CheckCircle2,
 } from 'lucide-react';
 import {
@@ -89,20 +89,30 @@ export default function CareerPage({ onNavigate }) {
       <section className="career-hero" aria-labelledby="career-hero-heading">
         <div className="corp-container career-hero__grid">
           <div className="career-hero__copy">
-            <a
-              href="/"
-              className="career-hero__back"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate({ type: 'section', target: 'home' });
-              }}
-            >
-              <ArrowLeft size={15} strokeWidth={2.2} aria-hidden="true" />
-              <span>Back to Home</span>
-            </a>
+            <nav className="corp-breadcrumb" aria-label="Breadcrumb">
+              <a
+                href="/"
+                className="corp-breadcrumb__link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate({ type: 'route', target: '/', path: '/' });
+                }}
+              >
+                Home
+              </a>
+              <ChevronRight
+                size={14}
+                strokeWidth={2.2}
+                className="corp-breadcrumb__sep"
+                aria-hidden="true"
+              />
+              <span className="corp-breadcrumb__current" aria-current="page">
+                Career
+              </span>
+            </nav>
 
             <span className="corp-eyebrow corp-eyebrow--gold">
-              Careers at Ashoka Power Looms
+              Careers at Ashoka Power Looms — Page 04 of 05
             </span>
 
             <h1 id="career-hero-heading" className="career-hero__title">

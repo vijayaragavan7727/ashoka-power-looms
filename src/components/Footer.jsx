@@ -3,12 +3,12 @@ import { MapPin, ExternalLink, ArrowRight } from 'lucide-react';
 import CompanyLogo from './CompanyLogo';
 import {
   COMPANY,
-  SPECIALIZED_PRODUCTS,
+  MACHINERY_PRODUCTS,
   NAV_ITEMS,
   GOOGLE_MAPS_DIRECTIONS_URL,
 } from '../data/companyData';
 
-export default function Footer({ onNavigate }) {
+export default function Footer({ activeRoute, onNavigate }) {
   const handleNav = (event, item) => {
     event.preventDefault();
     onNavigate(item);
@@ -53,17 +53,23 @@ export default function Footer({ onNavigate }) {
         <div className="corp-footer__col">
           <h3 className="corp-footer__heading">Navigation</h3>
           <ul className="corp-footer__list">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={item.path}
-                  className="corp-footer__link"
-                  onClick={(e) => handleNav(e, item)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeRoute === item.path;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={item.path}
+                    className={`corp-footer__link ${
+                      isActive ? 'is-active' : ''
+                    }`}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={(e) => handleNav(e, item)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
@@ -71,36 +77,17 @@ export default function Footer({ onNavigate }) {
         <div className="corp-footer__col">
           <h3 className="corp-footer__heading">Weaving Machinery</h3>
           <ul className="corp-footer__list">
-            <li>
-              <a
-                href="/#products"
-                className="corp-footer__link"
-                onClick={(e) =>
-                  handleNav(e, {
-                    id: 'products',
-                    type: 'section',
-                    target: 'products',
-                    path: '/#products',
-                  })
-                }
-              >
-                Traditional Loom Configurations
-                <span className="corp-footer__sub-spec">
-                  1×2, 1×4 Under Pick, 2×2, 4×4 Pick &amp; Pick, 7 Shuttle
-                </span>
-              </a>
-            </li>
-            {SPECIALIZED_PRODUCTS.map((product) => (
+            {MACHINERY_PRODUCTS.map((product) => (
               <li key={product.id}>
                 <a
-                  href={`/#${product.id}`}
+                  href={`/products#${product.id}`}
                   className="corp-footer__link"
                   onClick={(e) =>
                     handleNav(e, {
                       id: product.id,
-                      type: 'section',
-                      target: product.id,
-                      path: `/#${product.id}`,
+                      type: 'route',
+                      target: `/products#${product.id}`,
+                      path: `/products#${product.id}`,
                     })
                   }
                 >

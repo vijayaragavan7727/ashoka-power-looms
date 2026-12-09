@@ -3,11 +3,7 @@ import { Menu, X, ArrowRight } from 'lucide-react';
 import { COMPANY, NAV_ITEMS } from '../data/companyData';
 import CompanyLogo from './CompanyLogo';
 
-export default function Header({
-  activeRoute,
-  activeSection,
-  onNavigate,
-}) {
+export default function Header({ activeRoute, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const closeBtnRef = useRef(null);
@@ -44,13 +40,7 @@ export default function Header({
     onNavigate(item);
   };
 
-  const isItemActive = (item) => {
-    if (item.type === 'route') {
-      return activeRoute === item.target;
-    }
-    if (activeRoute !== '/') return false;
-    return activeSection === item.target;
-  };
+  const isItemActive = (item) => activeRoute === item.path;
 
   return (
     <>
