@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const OFFICIAL_LOGO_SRC = '/images/ashoka-official-logo.png';
+export const OFFICIAL_LOGO_SRC = '/images/ashoka-official-logo.svg';
 
 /**
  * Single reusable official Ashoka Power Looms circular logo component.
@@ -20,8 +20,8 @@ export default function CompanyLogo({
       <img
         src={OFFICIAL_LOGO_SRC}
         alt={decorative ? '' : 'Ashoka Power Looms Official Logo'}
-        width={222}
-        height={222}
+        width={1080}
+        height={1080}
         className="company-logo__img"
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"

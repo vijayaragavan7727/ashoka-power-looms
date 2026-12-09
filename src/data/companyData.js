@@ -3,7 +3,7 @@ export const COMPANY = {
   displayName: 'Ashoka Power Looms',
   tagline: 'Manufacturers of Quality Power Looms.',
   gstin: '33HKCPS9139B1Z2',
-  officialLogo: '/images/ashoka-official-logo.png',
+  officialLogo: '/images/ashoka-official-logo.svg',
   heroFactoryWebp: '/images/ashoka-manufacturing-floor.webp',
   heroFactoryFallback: '/images/ashoka-manufacturing-floor.png',
   buildingWebp: '/images/ashoka-plant-building.webp',

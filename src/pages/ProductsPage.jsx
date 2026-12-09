@@ -92,7 +92,6 @@ export default function ProductsPage({ onProductEnquiry }) {
 
             <div className="prod-row__info">
               <div className="prod-row__header">
-                <span className="prod-row__code">Product 01</span>
                 <h3 id="shuttle-looms-title" className="prod-row__title">
                   SHUTTLE LOOMS
                 </h3>
@@ -180,7 +179,6 @@ export default function ProductsPage({ onProductEnquiry }) {
 
             <div className="prod-row__info">
               <div className="prod-row__header">
-                <span className="prod-row__code">Product 02</span>
                 <h3 id="rapier-looms-title" className="prod-row__title">
                   RAPIER LOOMS
                 </h3>
@@ -247,7 +245,6 @@ export default function ProductsPage({ onProductEnquiry }) {
 
             <div className="prod-row__info">
               <div className="prod-row__header">
-                <span className="prod-row__code">Product 03</span>
                 <h3 id="electronic-jacquard-title" className="prod-row__title">
                   ELECTRONIC JACQUARD
                 </h3>
