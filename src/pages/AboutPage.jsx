@@ -33,13 +33,6 @@ const ABOUT_SECTIONS = [
       'Using only genuine, branded spares and our own trusted ASHOKA modules, we ensure every machine delivers vibration-free speed, durability, and consistent fabric quality.',
     ],
   },
-  {
-    id: 'complete-weaving-solutions',
-    heading: 'Complete Weaving Solutions',
-    bullets: [
-      'At Ashoka Power Looms, we provide a complete weaving setup—supplying everything from the main machinery to essential accessories like Thandi sets and weight stone sets under one roof—backed by prompt technical service and reliable spare parts support.',
-    ],
-  },
 ];
 
 export default function AboutPage() {
