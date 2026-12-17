@@ -1,0 +1,196 @@
+/* ==========================================================================
+   ASHOKA POWER LOOMS — DEDICATED GALLERY PAGE (/gallery)
+   Seamless 2-Second Infinite Slideshow • Swipe & Arrow Controls • Zero Zoom
+   ========================================================================== */
+
+.gallery-section {
+  background: var(--cream-bg);
+  padding: clamp(32px, 4.5vw, 60px) 0 clamp(48px, 6vw, 80px);
+  min-height: calc(100svh - 290px);
+  display: flex;
+  align-items: center;
+}
+
+.gallery-container {
+  width: 100%;
+  max-width: 1120px;
+}
+
+.gallery-card {
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: 22px;
+  padding: clamp(14px, 2vw, 24px);
+  box-shadow:
+    0 14px 36px rgba(10, 30, 60, 0.08),
+    0 2px 8px rgba(10, 30, 60, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gallery-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(270px, 56vh, 580px);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f2f0ea;
+  border: 1px solid #e4dfd3;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gallery-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.gallery-track.is-animated {
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2f0ea;
+  padding: clamp(6px, 1vw, 12px);
+}
+
+.gallery-picture {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Strictly no zoom, no cropping, full photograph always visible */
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Desktop / Tablet Previous & Next Arrow Controls */
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(9, 27, 54, 0.84);
+  color: var(--gold-bright);
+  border: 1.5px solid rgba(247, 219, 58, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(4, 14, 30, 0.28);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .gallery-arrow {
+    display: inline-flex;
+  }
+}
+
+.gallery-arrow--prev {
+  left: 16px;
+}
+
+.gallery-arrow--next {
+  right: 16px;
+}
+
+.gallery-arrow:hover {
+  background: var(--navy-deep);
+  border-color: var(--gold-bright);
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.gallery-arrow:active {
+  transform: translateY(-50%) scale(0.98);
+}
+
+/* Seven Slide Indicator Dots */
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2px 0 4px;
+}
+
+.gallery-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #c7d1df;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    width 0.24s ease,
+    background-color 0.22s ease,
+    transform 0.2s ease;
+}
+
+.gallery-dot:hover {
+  background: var(--corp-blue);
+  transform: scale(1.12);
+}
+
+.gallery-dot.is-active {
+  width: 30px;
+  background: linear-gradient(90deg, var(--ind-green) 0%, #1c9849 100%);
+  box-shadow: 0 2px 8px rgba(17, 124, 56, 0.32);
+}
+
+@media (max-width: 767px) {
+  .gallery-section {
+    padding: 24px 0 40px;
+    min-height: auto;
+  }
+
+  .gallery-card {
+    padding: 12px;
+    border-radius: 16px;
+    gap: 14px;
+  }
+
+  .gallery-viewport {
+    height: clamp(250px, 52vw, 380px);
+    border-radius: 10px;
+  }
+
+  .gallery-controls {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track.is-animated {
+    transition: none;
+  }
+}

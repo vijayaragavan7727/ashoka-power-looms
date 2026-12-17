@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -6,6 +6,8 @@ import ProductsPage from './pages/ProductsPage';
 import AboutPage from './pages/AboutPage';
 import CareerPage from './pages/CareerPage';
 import ContactSection from './components/ContactSection';
+
+const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 
 const SECTION_IDS = ['home', 'products', 'about', 'career', 'contact'];
 
@@ -15,54 +17,97 @@ const PRODUCT_ANCHORS = new Set([
   'electronic-jacquard',
 ]);
 
-function resolveInitialSection(pathname, hash) {
+const DEFAULT_TITLE =
+  'Ashoka Power Looms — Manufacturers of Quality Power Looms | Salem, Tamil Nadu';
+const GALLERY_TITLE = 'Our Manufacturing Gallery — Ashoka Power Looms | Salem, Tamil Nadu';
+
+function parseLocation(pathname, hash) {
+  const clean = (pathname || '/').replace(/\/+$/, '') || '/';
+  if (clean === '/gallery') {
+    return { view: 'gallery', section: 'gallery' };
+  }
   const hashId = hash ? hash.replace(/^#/, '') : '';
   if (hashId && (SECTION_IDS.includes(hashId) || PRODUCT_ANCHORS.has(hashId))) {
-    return hashId;
+    return { view: 'main', section: hashId };
   }
-  const clean = (pathname || '/').replace(/\/+$/, '') || '/';
-  if (clean === '/products' || clean === '/loom-models') return 'products';
-  if (clean === '/about' || clean === '/about-us') return 'about';
-  if (clean === '/career' || clean === '/careers') return 'career';
-  if (clean === '/contact' || clean === '/contact-us') return 'contact';
-  return 'home';
+  if (clean === '/products' || clean === '/loom-models') {
+    return { view: 'main', section: 'products' };
+  }
+  if (clean === '/about' || clean === '/about-us') {
+    return { view: 'main', section: 'about' };
+  }
+  if (clean === '/career' || clean === '/careers') {
+    return { view: 'main', section: 'career' };
+  }
+  if (clean === '/contact' || clean === '/contact-us') {
+    return { view: 'main', section: 'contact' };
+  }
+  return { view: 'main', section: 'home' };
 }
 
 export default function App() {
+  const [routeState, setRouteState] = useState(() =>
+    parseLocation(window.location.pathname, window.location.hash)
+  );
   const [activeSection, setActiveSection] = useState(() => {
-    const initial = resolveInitialSection(
-      window.location.pathname,
-      window.location.hash
-    );
-    return PRODUCT_ANCHORS.has(initial) ? 'products' : initial;
+    const initial = parseLocation(window.location.pathname, window.location.hash);
+    if (initial.view === 'gallery') return 'gallery';
+    return PRODUCT_ANCHORS.has(initial.section) ? 'products' : initial.section;
   });
 
-  // Scroll smoothly to initial target section if user opened a deep link like /#products or /contact
+  const isGalleryView = routeState.view === 'gallery';
+
+  // Browser Back / Forward navigation support
   useEffect(() => {
-    const initial = resolveInitialSection(
-      window.location.pathname,
-      window.location.hash
-    );
-    if (initial !== 'home') {
+    const onPopState = () => {
+      const next = parseLocation(window.location.pathname, window.location.hash);
+      setRouteState(next);
+      setActiveSection(
+        next.view === 'gallery'
+          ? 'gallery'
+          : PRODUCT_ANCHORS.has(next.section)
+            ? 'products'
+            : next.section
+      );
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Update document title when switching between Gallery and Main site
+  useEffect(() => {
+    document.title = isGalleryView ? GALLERY_TITLE : DEFAULT_TITLE;
+  }, [isGalleryView]);
+
+  // Scroll to top on Gallery view or scroll to pending anchor section on Main view
+  useEffect(() => {
+    if (isGalleryView) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return undefined;
+    }
+
+    if (routeState.section && routeState.section !== 'home') {
       const timer = window.setTimeout(() => {
-        const el = document.getElementById(initial);
+        const el = document.getElementById(routeState.section);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      }, 80);
+      }, 60);
       return () => window.clearTimeout(timer);
     }
-    return undefined;
-  }, []);
 
-  // Scroll-spy: update active navigation link based on currently visible section
+    return undefined;
+  }, [isGalleryView, routeState.section]);
+
+  // Scroll-spy on Main scrolling page
   useEffect(() => {
+    if (isGalleryView) return undefined;
+
     const updateActive = () => {
       const scrollY = window.scrollY;
       const viewportH = window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
 
-      // If near the very bottom of the page, highlight Contact Us
       if (scrollY + viewportH >= docHeight - 60) {
         setActiveSection('contact');
         return;
@@ -87,31 +132,55 @@ export default function App() {
       window.removeEventListener('scroll', updateActive);
       window.removeEventListener('resize', updateActive);
     };
-  }, []);
+  }, [isGalleryView]);
 
-  const handleNavigate = useCallback((item) => {
-    const raw = item?.target || item?.path || 'home';
-    const targetId = raw.replace(/^\/?#?/, '') || 'home';
+  const handleNavigate = useCallback(
+    (item) => {
+      const raw = item?.target || item?.path || 'home';
+      const targetId = raw.replace(/^\/?#?/, '') || 'home';
 
-    const nextHash = targetId === 'home' ? '/' : `/#${targetId}`;
-    if (window.location.pathname + window.location.hash !== nextHash) {
-      window.history.pushState({}, '', nextHash);
-    }
+      if (targetId === 'gallery') {
+        if (window.location.pathname !== '/gallery') {
+          window.history.pushState({}, '', '/gallery');
+        }
+        setRouteState({ view: 'gallery', section: 'gallery' });
+        setActiveSection('gallery');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
 
-    if (targetId === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setActiveSection('home');
-      return;
-    }
+      const nextUrl = targetId === 'home' ? '/' : `/#${targetId}`;
+      if (window.location.pathname + window.location.hash !== nextUrl) {
+        window.history.pushState({}, '', nextUrl);
+      }
 
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setActiveSection(
-        PRODUCT_ANCHORS.has(targetId) ? 'products' : targetId
-      );
-    }
-  }, []);
+      if (isGalleryView) {
+        setRouteState({ view: 'main', section: targetId });
+        setActiveSection(
+          PRODUCT_ANCHORS.has(targetId) ? 'products' : targetId
+        );
+        if (targetId === 'home') {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        return;
+      }
+
+      if (targetId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setActiveSection('home');
+        return;
+      }
+
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveSection(
+          PRODUCT_ANCHORS.has(targetId) ? 'products' : targetId
+        );
+      }
+    },
+    [isGalleryView]
+  );
 
   const handleProductEnquiry = useCallback(() => {
     handleNavigate({ target: 'contact' });
@@ -126,20 +195,34 @@ export default function App() {
       <Header activeSection={activeSection} onNavigate={handleNavigate} />
 
       <main id="main-content" className="corp-main">
-        {/* 1. HOME */}
-        <HomePage />
+        {isGalleryView ? (
+          <Suspense
+            fallback={
+              <div className="corp-route-loading" role="status">
+                Loading Gallery…
+              </div>
+            }
+          >
+            <GalleryPage />
+          </Suspense>
+        ) : (
+          <>
+            {/* 1. HOME */}
+            <HomePage />
 
-        {/* 2. PRODUCTS */}
-        <ProductsPage onProductEnquiry={handleProductEnquiry} />
+            {/* 2. PRODUCTS */}
+            <ProductsPage onProductEnquiry={handleProductEnquiry} />
 
-        {/* 3. ABOUT US */}
-        <AboutPage onNavigate={handleNavigate} />
+            {/* 3. ABOUT US */}
+            <AboutPage />
 
-        {/* 4. CAREER */}
-        <CareerPage />
+            {/* 4. CAREER */}
+            <CareerPage />
 
-        {/* 5. CONTACT US */}
-        <ContactSection />
+            {/* 5. CONTACT US */}
+            <ContactSection />
+          </>
+        )}
       </main>
 
       <Footer activeSection={activeSection} onNavigate={handleNavigate} />

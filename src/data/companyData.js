@@ -159,6 +159,7 @@ export const PRODUCTS = MACHINERY_PRODUCTS;
 export const NAV_ITEMS = [
   { id: 'home', label: 'Home', target: 'home', path: '#home' },
   { id: 'products', label: 'Products', target: 'products', path: '#products' },
+  { id: 'gallery', label: 'Gallery', target: 'gallery', path: '/gallery' },
   { id: 'about', label: 'About Us', target: 'about', path: '#about' },
   { id: 'career', label: 'Career', target: 'career', path: '#career' },
   { id: 'contact', label: 'Contact Us', target: 'contact', path: '#contact' },
