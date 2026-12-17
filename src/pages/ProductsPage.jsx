@@ -253,7 +253,7 @@ export default function ProductsPage({ onProductEnquiry }) {
               <div className="prod-row__spec-band">
                 <span className="prod-row__spec-label">Available Hooks:</span>
                 <strong className="prod-row__spec-value">
-                  960, 1280, 1536, up to 5,120 Hooks.
+                  960, 1280, 1536, up to 5,184 Hooks.
                 </strong>
               </div>
 
@@ -265,6 +265,13 @@ export default function ProductsPage({ onProductEnquiry }) {
                 <p>
                   Built with our own ASHOKA-branded modules for reliable
                   performance and easy service.
+                </p>
+              </div>
+
+              <div className="prod-row__callout">
+                <p className="prod-row__callout-text">
+                  Unlike conventional assemblers who rely on outsourced parts,
+                  we believe in complete manufacturing control.
                 </p>
               </div>
 

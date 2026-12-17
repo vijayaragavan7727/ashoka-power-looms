@@ -127,7 +127,7 @@ export const MACHINERY_PRODUCTS = [
     code: '03',
     name: 'Electronic Jacquard',
     specLabel: 'Available Hooks',
-    specValue: '960, 1280, 1536, up to 5,120 Hooks',
+    specValue: '960, 1280, 1536, up to 5,184 Hooks',
     images: [
       {
         src: '/images/looms/loom-4x4-pick-pick.webp',
